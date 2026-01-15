@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>File Converter</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f0f0f0; }
+    .converter-form { background: white; padding: 20px; border-radius: 8px; max-width: 400px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    button { padding: 10px 15px; border: none; background-color: #4CAF50; color: white; border-radius: 4px; cursor: pointer; }
+    button:hover { background-color: #45a049; }
+  </style>
+</head>
+<body>
+
+<div class="converter-form">
+  <h2>DOCX ⇄ PDF Converter</h2>
+  <form id="converterForm" action="converter.php" method="POST" enctype="multipart/form-data">
+    <label>Select File:</label><br><br>
+    <input type="file" name="file" required><br><br>
+
+    <label>Convert to:</label><br><br>
+    <select name="convert_to" required>
+      <option value="pdf">PDF (from DOCX)</option>
+      <option value="docx">DOCX (from PDF)</option>
+    </select><br><br>
+
+    <button type="submit">Convert</button>
+  </form>
+</div>
+
+<script>
+  // Show SweetAlert if redirected with success
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.has('success') && urlParams.get('file')) {
+    Swal.fire({
+      title: '✅ Conversion Successful!',
+      text: 'Your file is ready for download.',
+      icon: 'success',
+      confirmButtonText: 'Download File'
+    }).then(() => {
+      window.location.href = urlParams.get('file');
+    });
+  }
+</script>
+
+</body>
+</html>

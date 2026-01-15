@@ -1,0 +1,564 @@
+/* Add Post Section */
+#addPostSection {
+    background: linear-gradient(135deg, #f8fafc 0%, #e3f2fd 100%);
+    padding: 35px 40px;
+    margin: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    max-width: 1400px;
+    font-family: var(--lato);
+    box-sizing: border-box;
+    position: relative;
+    border: 1px solid rgba(33, 150, 243, 0.15);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+#addPostSection:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    border-color: rgba(33, 150, 243, 0.25);
+}
+
+#addPostSection::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue), #4fc3f7, #03a9f4, var(--blue));
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+    z-index: 1;
+}
+
+/* Header */
+#addPostSection .head-title {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 35px;
+    font-family: var(--poppins);
+}
+
+#addPostSection .head-title h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark);
+    position: relative;
+    padding-left: 20px;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+}
+
+#addPostSection .head-title h1::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 24px;
+    background: linear-gradient(135deg, var(--blue), #4fc3f7);
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(33, 150, 243, 0.3);
+}
+
+/* Post List Section */
+.post-list {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(33, 150, 243, 0.1);
+}
+
+.post-list h2 {
+    font-family: var(--poppins);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(33, 150, 243, 0.1);
+}
+
+.post-list table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.post-list table th {
+    background: var(--blue);
+    color: white;
+    padding: 15px 12px;
+    text-align: left;
+    font-family: var(--poppins);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.post-list table td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    font-family: var(--lato);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.post-list table tr:hover {
+    background: #f8fafc;
+}
+
+.post-list table img {
+    border-radius: 4px;
+    margin-right: 5px;
+    border: 1px solid #e5e7eb;
+}
+
+.post-list .btn-secondary,
+.post-list .btn-danger {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 5px;
+    transition: all 0.3s ease;
+}
+
+.post-list .btn-secondary {
+    background: #6b7280;
+    color: white;
+}
+
+.post-list .btn-secondary:hover {
+    background: #4b5563;
+}
+
+.post-list .btn-danger {
+    background: var(--red);
+    color: white;
+}
+
+.post-list .btn-danger:hover {
+    background: #dc2626;
+}
+
+/* Form Styling */
+#postForm {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(33, 150, 243, 0.1);
+}
+
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--poppins);
+}
+
+#addPostSection select,
+#addPostSection input[type="date"] {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 5px 0 10px 0;
+    border: 2px solid #1E2A47;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--lato);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    color: var(--dark);
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(30, 42, 71, 0.1);
+}
+
+#addPostSection select:focus,
+#addPostSection input[type="date"]:focus {
+    border-color: var(--blue);
+    outline: none;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1), 0 4px 8px rgba(33, 150, 243, 0.1);
+}
+
+#addPostSection select:hover,
+#addPostSection input[type="date"]:hover {
+    border-color: #4a5568;
+    box-shadow: 0 3px 6px rgba(30, 42, 71, 0.15);
+}
+
+#addPostSection textarea {
+    width: 100%;
+    min-height: 120px;
+    font-family: var(--lato);
+    line-height: 1.5;
+    background: #ffffff;
+    border: 2px solid #1E2A47;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 8px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark);
+    resize: vertical;
+    box-shadow: 0 2px 4px rgba(30, 42, 71, 0.1);
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+#addPostSection textarea::placeholder {
+    color: rgba(30, 42, 71, 0.5);
+    font-weight: 400;
+}
+
+#addPostSection textarea:focus {
+    border-color: var(--blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1), 0 4px 8px rgba(33, 150, 243, 0.1);
+}
+
+#addPostSection textarea:hover {
+    border-color: #4a5568;
+    box-shadow: 0 3px 6px rgba(30, 42, 71, 0.15);
+}
+
+/* Image Upload Section */
+.image-upload-container {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(33, 150, 243, 0.15);
+    margin: 10px auto;
+    width: 100%;
+    max-width: 800px;
+    min-width: 280px;
+    box-sizing: border-box;
+}
+
+.image-upload-container .upload-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 10px;
+    text-align: center;
+    padding: 6px;
+    background: rgba(33, 150, 243, 0.1);
+    border-radius: 6px;
+    border-left: 3px solid var(--blue);
+}
+
+.image-upload-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.image-upload-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 6px;
+    border: 1px solid rgba(30, 42, 71, 0.1);
+    transition: all 0.3s ease;
+}
+
+.image-upload-item:hover {
+    background: rgba(255, 255, 255, 1);
+    border-color: rgba(33, 150, 243, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.image-upload-item .upload-number {
+    background: var(--blue);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+#addPostSection input[type="file"] {
+    width: 100%;
+    padding: 6px 12px;
+    border: 2px solid #1E2A47;
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 12px;
+    font-weight: 200;
+    color: var(--dark);
+    font-family: var(--lato);
+    box-shadow: 0 2px 4px rgba(30, 42, 71, 0.1);
+    min-height: 35px;
+    box-sizing: border-box;
+}
+
+#addPostSection input[type="file"]:hover {
+    border-color: #4a5568;
+    box-shadow: 0 3px 6px rgba(30, 42, 71, 0.15);
+}
+
+#addPostSection input[type="file"]:focus {
+    border-color: var(--blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1), 0 4px 8px rgba(33, 150, 243, 0.1);
+}
+
+#addPostSection input[type="file"]::file-selector-button {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 12px;
+    transition: all 0.3s ease;
+    min-width: 100px;
+}
+
+#addPostSection input[type="file"]::file-selector-button:hover {
+    background: #1976d2;
+}
+
+/* Button Styling */
+#addPostSection .form-group button {
+    padding: 12px 24px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--blue);
+    color: white;
+    cursor: pointer;
+    font-family: var(--poppins);
+    transition: all 0.3s ease;
+    min-width: 120px;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+#addPostSection .form-group button:hover {
+    background: #1976d2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+}
+
+#addPostSection .form-group button:active {
+    transform: translateY(0);
+}
+
+/* Status Messages */
+.status-message {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 15px 0;
+    font-weight: 500;
+    font-size: 14px;
+    font-family: var(--poppins);
+    display: none;
+}
+
+.status-message.success {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border-left: 3px solid #4caf50;
+}
+
+.status-message.error {
+    background: #ffebee;
+    color: #c62828;
+    border-left: 3px solid #f44336;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1200px) {
+    .image-upload-container {
+        max-width: 1000px;
+        padding: 15px 25px;
+    }
+    
+    .image-upload-container .upload-label {
+        font-size: 14px;
+        padding: 8px;
+    }
+    
+    #addPostSection input[type="file"] {
+        padding: 8px 15px;
+        font-size: 13px;
+        min-height: 40px;
+    }
+    
+    #addPostSection input[type="file"]::file-selector-button {
+        padding: 7px 16px;
+        font-size: 12px;
+        min-width: 110px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #addPostSection {
+        margin: 25px 18px;
+        padding: 30px 25px;
+    }
+
+    #addPostSection .head-title h1 {
+        font-size: 24px;
+    }
+
+    #postForm {
+        padding: 20px 15px;
+    }
+
+    .image-upload-container {
+        padding: 10px 15px;
+        margin: 8px 5px;
+        min-width: 250px;
+        border-radius: 6px;
+    }
+    
+    .image-upload-container .upload-label {
+        font-size: 12px;
+        padding: 5px;
+        margin-bottom: 8px;
+    }
+    
+    #addPostSection input[type="file"] {
+        padding: 5px 10px;
+        font-size: 11px;
+        min-height: 32px;
+    }
+    
+    #addPostSection input[type="file"]::file-selector-button {
+        padding: 5px 10px;
+        font-size: 10px;
+        min-width: 80px;
+        margin-right: 8px;
+    }
+
+    .image-upload-item {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px;
+    }
+    
+    .image-upload-item .upload-number {
+        align-self: flex-start;
+        margin-bottom: 6px;
+        margin-right: 0;
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+    }
+
+    .post-list {
+        padding: 20px 15px;
+    }
+
+    .post-list table {
+        font-size: 12px;
+    }
+
+    .post-list table th,
+    .post-list table td {
+        padding: 8px 6px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #addPostSection {
+        margin: 20px 12px;
+        padding: 25px 18px;
+    }
+
+    #addPostSection .head-title h1 {
+        font-size: 20px;
+    }
+
+    #postForm {
+        padding: 15px;
+    }
+
+    #addPostSection select,
+    #addPostSection input[type="date"],
+    #addPostSection textarea,
+    #addPostSection input[type="file"] {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    #addPostSection textarea {
+        min-height: 100px;
+    }
+
+    .image-upload-container {
+        padding: 8px 12px;
+        margin: 5px 2px;
+        min-width: 200px;
+    }
+    
+    .image-upload-container .upload-label {
+        font-size: 11px;
+        padding: 4px;
+        margin-bottom: 6px;
+        text-align: left;
+    }
+    
+    #addPostSection input[type="file"] {
+        padding: 4px 8px;
+        font-size: 10px;
+        min-height: 30px;
+    }
+    
+    #addPostSection input[type="file"]::file-selector-button {
+        padding: 4px 8px;
+        font-size: 9px;
+        min-width: 70px;
+        margin-right: 6px;
+    }
+
+    .post-list table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

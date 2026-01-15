@@ -1,0 +1,493 @@
+/* REQUEST DOCUMENTS SECTION */
+#certificatesSection {
+    background: linear-gradient(135deg, #f8fafc 0%, #e3f2fd 100%);
+    padding: 35px 40px; /* Matched Profile Settings padding */
+    margin: 30px 25px; /* Matched Profile Settings margin */
+    border-radius: 16px; /* Matched Profile Settings border-radius */
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12); /* Matched Profile Settings box-shadow */
+    max-width: 1400px;
+    font-family: var(--lato);
+    box-sizing: border-box;
+    position: relative;
+    border: 1px solid rgba(33, 150, 243, 0.15); /* Matched Profile Settings border */
+    backdrop-filter: blur(10px); /* Matched Profile Settings backdrop-filter */
+    overflow: hidden; /* Ensures ::before element respects border-radius */
+    transition: all 0.3s ease; /* Smooth hover effects */
+}
+
+/* Hover effect for the certificates container */
+#certificatesSection:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+}
+
+/* Top accent line */
+#certificatesSection::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Simplified positioning */
+    height: 4px; /* Matched Profile Settings height */
+    background: linear-gradient(90deg, var(--blue), #4fc3f7, #03a9f4, var(--blue)); /* Matched Profile Settings gradient */
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3); /* Matched Profile Settings box-shadow */
+    z-index: 1; /* Ensures accent line appears above other elements */
+}
+
+/* Header styling */
+#certificatesSection .head-title {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 35px; /* Matched Profile Settings margin-bottom */
+    font-family: var(--poppins);
+}
+
+#certificatesSection .head-title h1 {
+    font-size: 28px; /* Matched Profile Settings h1 font-size */
+    font-weight: 700;
+    color: var(--dark);
+    position: relative;
+    padding-left: 20px; /* Matched Profile Settings h1 padding-left */
+    margin: 0 0 8px 0; /* Matched Profile Settings h1 margin */
+    letter-spacing: -0.5px; /* Matched Profile Settings h1 letter-spacing */
+}
+
+#certificatesSection .head-title h1::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px; /* Matched Profile Settings h1::before width */
+    height: 24px; /* Matched Profile Settings h1::before height */
+    background: linear-gradient(135deg, var(--blue), #4fc3f7); /* Matched Profile Settings h1::before background */
+    border-radius: 3px; /* Matched Profile Settings h1::before border-radius */
+    box-shadow: 0 2px 6px rgba(33, 150, 243, 0.3); /* Matched Profile Settings h1::before box-shadow */
+}
+
+/* Filter Form styling */
+#filterLogsForm {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(33, 150, 243, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: end;
+}
+
+/* Form groups */
+#certificatesSection .form-group {
+    margin-bottom: 10px;
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+}
+
+#certificatesSection .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--poppins);
+}
+
+/* Input styling */
+#certificatesSection select,
+#certificatesSection input[type="date"] {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 5px 0 10px 0;
+    border: 2px solid #1E2A47;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--lato);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    color: var(--dark);
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(30, 42, 71, 0.1);
+}
+
+/* Focus effects */
+#certificatesSection select:focus,
+#certificatesSection input[type="date"]:focus {
+    border-color: var(--blue);
+    outline: none;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1), 0 4px 8px rgba(33, 150, 243, 0.1);
+}
+
+/* Hover effects */
+#certificatesSection select:hover,
+#certificatesSection input[type="date"]:hover {
+    border-color: #4a5568;
+    box-shadow: 0 3px 6px rgba(30, 42, 71, 0.15);
+}
+
+/* Button styling */
+#certificatesSection .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--poppins);
+    transition: all 0.3s ease;
+    width: 95px;
+    letter-spacing: 0.2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    border: none;
+    margin: 3px;
+}
+
+#certificatesSection .btn-secondary {
+    background: #6b7280;
+    color: white;
+    box-shadow: 0 2px 8px rgba(107, 114, 128, 0.3);
+}
+
+#certificatesSection .btn-secondary:hover {
+    background: #4b5563;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(107, 114, 128, 0.4);
+}
+
+#certificatesSection .btn-primary {
+    background: var(--blue);
+    color: white;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+}
+
+#certificatesSection .btn-primary:hover {
+    background: #1976d2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+}
+
+#certificatesSection .btn-success {
+    background: #10b981;
+    color: white;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+#certificatesSection .btn-success:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+#certificatesSection .btn-danger {
+    background: var(--red);
+    color: white;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+#certificatesSection .btn-danger:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+#certificatesSection .btn:active {
+    transform: translateY(0);
+}
+
+/* LOGBOOK TABLE SECTION - FIXED */
+.logbook-table {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 20px;
+    border: 1px solid rgba(33, 150, 243, 0.1);
+    overflow-x: auto; /* Enable horizontal scroll if needed */
+}
+
+.logbook-table h2 {
+    font-family: var(--poppins);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(33, 150, 243, 0.1);
+}
+
+.logbook-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    table-layout: fixed; /* Fixed table layout for better control */
+    min-width: 800px; /* Reduced minimum width for compact layout */
+}
+
+/* Column width distribution - Compact Layout */
+.logbook-table table th:nth-child(1), /* Full Name */
+.logbook-table table td:nth-child(1) {
+    width: 10%;
+    min-width: 100px;
+}
+
+.logbook-table table th:nth-child(2), /* Document Type */
+.logbook-table table td:nth-child(2) {
+    width: 13%;
+    min-width: 110px;
+}
+
+.logbook-table table th:nth-child(3), /* Description/Details */
+.logbook-table table td:nth-child(3) {
+    width: 10%;
+    min-width: 140px;
+}
+
+.logbook-table table th:nth-child(4), /* Date Needed */
+.logbook-table table td:nth-child(4) {
+    width: 10%;
+    min-width: 85px;
+}
+
+.logbook-table table th:nth-child(5), /* Purpose */
+.logbook-table table td:nth-child(5) {
+    width: 8%;
+    min-width: 100px;
+}
+
+.logbook-table table th:nth-child(6), /* Status */
+.logbook-table table td:nth-child(6) {
+    width: 6%;
+    min-width: 70px;
+}
+
+.logbook-table table th:nth-child(7), /* Action */
+.logbook-table table td:nth-child(7) {
+    width: 9%;
+    min-width: 90px;
+}
+
+.logbook-table table th {
+    background: var(--blue);
+    color: white;
+    padding: 12px 6px;
+    text-align: left;
+    font-family: var(--poppins);
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.logbook-table table td {
+    padding: 10px 6px;
+    border-bottom: 1px solid #e5e7eb;
+    font-family: var(--lato);
+    font-size: 12px;
+    vertical-align: middle;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.logbook-table table tr:hover {
+    background: #f8fafc;
+}
+
+.logbook-table table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status styling */
+.logbook-table table td:nth-child(6) { /* Status column */
+    font-weight: 600;
+    color: #10b981;
+}
+
+/* Action buttons in table */
+.logbook-table .table-action-btn {
+    padding: 4px 8px;
+    font-size: 10px;
+    margin: 1px;
+    min-width: 50px;
+    width: auto;
+}
+
+/* Status messages */
+.status-message {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 15px 0;
+    font-weight: 500;
+    font-size: 14px;
+    font-family: var(--poppins);
+    display: none;
+}
+
+.status-message.success {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border-left: 3px solid #4caf50;
+}
+
+.status-message.error {
+    background: #ffebee;
+    color: #c62828;
+    border-left: 3px solid #f44336;
+}
+
+.status-message.info {
+    background: #e3f2fd;
+    color: #1565c0;
+    border-left: 3px solid #2196f3;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1200px) {
+    .logbook-table table {
+        min-width: 700px;
+    }
+    
+    .logbook-table table th,
+    .logbook-table table td {
+        font-size: 10px;
+        padding: 8px 4px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #certificatesSection {
+        margin: 25px 18px; /* Matched Profile Settings margin */
+        padding: 30px 25px; /* Matched Profile Settings padding */
+    }
+
+    #certificatesSection .head-title h1 {
+        font-size: 24px; /* Matched Profile Settings h1 font-size */
+    }
+
+    #filterLogsForm {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px 15px;
+    }
+
+    #certificatesSection .form-group {
+        min-width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .logbook-table {
+        padding: 20px 15px;
+        overflow-x: auto;
+    }
+
+    .logbook-table table {
+        min-width: 650px;
+    }
+
+    .logbook-table table th,
+    .logbook-table table td {
+        padding: 6px 3px;
+        font-size: 9px;
+    }
+
+    .logbook-table .table-action-btn {
+        padding: 3px 6px;
+        font-size: 9px;
+        min-width: 45px;
+    }
+
+    #certificatePreviewModal > div {
+        width: 95%;
+        padding: 20px;
+    }
+
+    #certificatePreviewModal h3 {
+        font-size: 20px;
+    }
+
+    #certificateContent {
+        padding: 20px;
+    }
+
+    #certificatePreviewModal .modal-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #certificatePreviewModal .btn {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #certificatesSection {
+        margin: 20px 12px; /* Matched Profile Settings margin */
+        padding: 25px 18px; /* Matched Profile Settings padding */
+    }
+
+    #certificatesSection .head-title h1 {
+        font-size: 20px; /* Matched Profile Settings h1 font-size */
+    }
+
+    #filterLogsForm {
+        padding: 15px;
+    }
+
+    #certificatesSection select,
+    #certificatesSection input[type="date"] {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    #certificatesSection .btn {
+        padding: 10px 16px;
+        font-size: 13px;
+        min-width: 100px;
+    }
+
+    .logbook-table {
+        padding: 15px;
+    }
+
+    .logbook-table table {
+        min-width: 600px;
+    }
+
+    .logbook-table table th,
+    .logbook-table table td {
+        padding: 5px 2px;
+        font-size: 8px;
+    }
+
+    .logbook-table .table-action-btn {
+        padding: 2px 4px;
+        font-size: 8px;
+        min-width: 40px;
+    }
+
+    #certificatePreviewModal > div {
+        width: 95%;
+        padding: 15px;
+    }
+
+    #certificateContent {
+        padding: 15px;
+    }
+}
+

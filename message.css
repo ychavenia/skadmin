@@ -1,0 +1,121 @@
+/* Message List Container - adds spacing between cards */
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Spacing between cards */
+  padding: 20px; /* Space around the container */
+}
+
+/* Remove default margin from cards */
+.member-card {
+  margin: 0;
+}
+
+.unread-card {
+  border: 2px solid #00f7ff;
+  animation: pulse 1.5s infinite;
+  box-shadow: 0 0 10px #00f7ff;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 10px #00f7ff;
+  }
+  50% {
+    box-shadow: 0 0 20px #005eff;
+  }
+  100% {
+    box-shadow: 0 0 10px #00f7ff;
+  }
+}
+
+.custom-swal {
+  border-radius: 15px !important;
+  padding: 20px !important;
+  background: linear-gradient(145deg, #001f3f, #003366) !important;
+  color: #ffffff !important;
+}
+
+.swal2-popup textarea,
+.swal2-popup select,
+.swal2-popup input {
+  font-size: 0.9rem !important;
+  border-radius: 8px !important;
+  width: 90% !important;
+  padding: 8px !important;
+}
+
+.unread-badge {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  background: #ff3b3f;
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 50%;
+  font-weight: bold;
+  line-height: 1;
+  min-width: 20px;
+  text-align: center;
+  animation: bounce 0.4s ease;
+  box-shadow: 0 0 5px rgba(255,0,0,0.7);
+}
+
+@keyframes bounce {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.logout-btn {
+  display: inline-block;
+  background-color: #dc3545;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.logout-btn i {
+  margin-right: 8px;
+}
+
+.logout-btn:hover {
+  background-color: #c82333;
+}
+
+.confirm-swal-btn {
+  background-color: #003366 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  padding: 8px 20px !important;
+  box-shadow: 0 5px 15px rgba(0, 51, 102, 0.5);
+  transition: all 0.3s ease;
+}
+
+.confirm-swal-btn:hover {
+  background-color: #004080 !important;
+  transform: translateY(-2px);
+}
+
+.cancel-swal-btn {
+  background-color: #555555 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  padding: 8px 20px !important;
+  margin-left: 10px;
+  box-shadow: 0 5px 15px rgba(85, 85, 85, 0.5);
+  transition: all 0.3s ease;
+}
+
+.cancel-swal-btn:hover {
+  background-color: #777777 !important;
+  transform: translateY(-2px);
+}
+
+.rounded-swal {
+  border-radius: 15px !important;
+}

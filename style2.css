@@ -1,0 +1,929 @@
+/* Brand Text - Desktop Only Styling */
+@media (min-width: 768px) {
+	.branding {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		padding: 1rem 0;
+		transition: var(--transition-smooth, all 0.3s ease);
+	}
+
+	.branding h1 {
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: var(--blue);
+		margin: 0;
+		transition: var(--transition-smooth, all 0.3s ease);
+	}
+
+	.branding img {
+		transition: var(--transition-smooth, all 0.3s ease);
+	}
+
+	/* Hover effects for branding - Desktop only */
+	.branding:hover h1 {
+		color: var(--orange, #ff6b35);
+		transform: translateX(2px);
+	}
+
+	.branding:hover img {
+		transform: scale(1.05);
+		filter: brightness(1.1);
+	}
+}
+
+/* Mobile/Tablet - Hide branding completely */
+@media (max-width: 767.98px) {
+	.branding {
+		display: none !important;
+	}
+}
+
+/* Alternative: If you want to keep the original .brand-text structure - Desktop Only */
+@media (min-width: 768px) {
+	.brand-text {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.2;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: 1rem 0;
+	}
+
+	.brand-text .title {
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: var(--blue, #3498db);
+		transition: var(--transition-smooth, all 0.3s ease);
+	}
+
+	.brand-text .subtitle {
+		font-size: 0.75rem;
+		color: var(--dark-grey, #7f8c8d);
+		white-space: normal;
+		max-width: 180px;
+		transition: var(--transition-smooth, all 0.3s ease);
+	}
+
+	.navbar-brand:hover .brand-text .title {
+		color: var(--orange, #ff6b35);
+	}
+
+	.navbar-brand:hover .brand-text .subtitle {
+		color: var(--blue, #3498db);
+	}
+}
+
+/* Mobile/Tablet - Basic brand-text without special styling */
+@media (max-width: 767.98px) {
+	.brand-text {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.1;
+		padding: 0.5rem 0;
+	}
+
+	.brand-text .title {
+		font-size: 1.1rem;
+		font-weight: 700;
+		color: var(--blue, #3498db);
+	}
+
+	.brand-text .subtitle {
+		font-size: 0.7rem;
+		color: var(--dark-grey, #7f8c8d);
+		white-space: nowrap;
+	}
+}
+
+/* If you want to apply brand-text styles to your current HTML structure - Desktop Only */
+@media (min-width: 768px) {
+	.branding.brand-text-style {
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.25rem;
+		padding: 1rem 0;
+		text-align: center;
+	}
+
+	.branding.brand-text-style h1 {
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: var(--blue, #3498db);
+		line-height: 1.2;
+	}
+
+	.branding.brand-text-style::after {
+		content: "Sangguniang Kabataan";
+		font-size: 0.75rem;
+		color: var(--dark-grey, #7f8c8d);
+		white-space: nowrap;
+		max-width: 180px;
+	}
+
+	.branding.brand-text-style:hover h1 {
+		color: var(--orange, #ff6b35);
+	}
+
+	.branding.brand-text-style:hover::after {
+		color: var(--blue, #3498db);
+	}
+}
+
+/* Mobile/Tablet - Basic branding for brand-text-style */
+@media (max-width: 767.98px) {
+	.branding.brand-text-style {
+		flex-direction: row;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem 0;
+	}
+
+	.branding.brand-text-style h1 {
+		font-size: 1.1rem;
+		font-weight: 700;
+		color: white;
+		line-height: 1.1;
+	}
+
+	.branding.brand-text-style::after {
+		display: none; /* Hide subtitle on mobile */
+	}
+}
+
+/* Additional specific targeting to override any conflicting styles */
+aside#sidebar,
+.sidebar,
+div#sidebar {
+	width: 250px !important;
+	max-width: 250px !important;
+	min-width: 250px !important;
+}
+
+.head-title .left h1 {
+	font-size: clamp(20px, 4vw, 28px);
+	font-weight: 700;
+	color: #2c3e50;
+	background: linear-gradient(45deg, #2c3e50, #3498db);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	position: relative;
+}
+
+.head-title .left h1::after {
+	content: '';
+	position: absolute;
+	bottom: -5px;
+	left: 0;
+	width: 0;
+	height: 3px;
+	background: linear-gradient(45deg, #f06292, #ec407a);
+	border-radius: 2px;
+	transition: width 0.8s ease-out;
+	animation: expandLine 1.2s ease-out 0.5s forwards;
+}
+
+@keyframes expandLine {
+	to {
+		width: 60px;
+	}
+}
+
+.breadcrumb {
+	display: flex;
+	list-style: none;
+	gap: 12px;
+	font-size: clamp(12px, 2.5vw, 14px);
+	color: #7f8c8d;
+	flex-wrap: wrap;
+}
+
+.breadcrumb li {
+	position: relative;
+	transition: all 0.3s ease;
+}
+
+.breadcrumb li:not(:last-child)::after {
+	content: '→';
+	margin-left: 12px;
+	color: #bdc3c7;
+	transition: color 0.3s ease;
+}
+
+.breadcrumb li:hover {
+	transform: translateY(-2px);
+}
+
+.breadcrumb li a.active {
+	color: #2c3e50;
+	font-weight: 600;
+	padding: 4px 8px;
+	border-radius: 4px;
+	background: rgba(52, 152, 219, 0.1);
+	transition: all 0.3s ease;
+}
+
+.breadcrumb li a.active:hover {
+	background: rgba(52, 152, 219, 0.2);
+	transform: scale(1.05);
+}
+
+.btn-download {
+	background: linear-gradient(135deg, #f06292 0%, #ec407a 100%);
+	color: #fff;
+	padding: clamp(8px, 2vw, 12px) clamp(12px, 3vw, 18px);
+	border-radius: 12px;
+	text-decoration: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: 0 4px 15px rgba(240, 98, 146, 0.3);
+	position: relative;
+	overflow: hidden;
+	font-weight: 500;
+	font-size: clamp(12px, 2.5vw, 14px);
+}
+
+.btn-download::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+	transition: left 0.5s;
+}
+
+.btn-download:hover {
+	background: linear-gradient(135deg, #ec407a 0%, #e91e63 100%);
+	transform: translateY(-2px) scale(1.02);
+	box-shadow: 0 8px 25px rgba(240, 98, 146, 0.4);
+}
+
+.btn-download:hover::before {
+	left: 100%;
+}
+
+.btn-download:active {
+	transform: translateY(0) scale(0.98);
+}
+
+/* Box info cards */
+.box-info {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: clamp(15px, 3vw, 25px);
+	margin-bottom: clamp(25px, 5vw, 40px);
+	list-style: none;
+	padding-left: 0;
+}
+
+.box-info li {
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(10px);
+	border-radius: 16px;
+	padding: clamp(15px, 4vw, 25px);
+	display: flex;
+	align-items: center;
+	gap: clamp(12px, 3vw, 20px);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+	transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+	position: relative;
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	animation: cardSlideIn 0.6s ease-out;
+	animation-fill-mode: both;
+}
+
+.box-info li i {
+	width: clamp(60px, 15vw, 80px);
+	height: clamp(60px, 15vw, 80px);
+	border-radius: 16px;
+	background: linear-gradient(135deg, var(--light-blue, #fce4ec), #f8bbd0);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: clamp(24px, 6vw, 36px);
+	color: var(--blue, #2c3e50);
+}
+
+.box-info li:nth-child(1) { animation-delay: 0.1s; }
+.box-info li:nth-child(2) { animation-delay: 0.2s; }
+.box-info li:nth-child(3) { animation-delay: 0.3s; }
+.box-info li:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes cardSlideIn {
+	from {
+		opacity: 0;
+		transform: translateY(50px) scale(0.9);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.box-info li::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(240, 98, 146, 0.1), transparent);
+	transition: left 0.6s ease;
+}
+
+.box-info li:hover {
+	transform: translateY(-8px) scale(1.02);
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+	background: rgba(255, 255, 255, 1);
+}
+
+.box-info li:hover::before {
+	left: 100%;
+}
+
+/* ✅ FIXED ICON STYLE FOR VISIBILITY */
+.box-info i {
+	font-size: clamp(1.5rem, 4vw, 2.5rem);
+	color: #ec407a; /* fallback color if gradient fails */
+	transition: all 0.3s ease;
+	animation: iconPulse 2s infinite;
+}
+
+/* OPTIONAL: use gradient only if you want fancy icons and ensure compatibility */
+.box-info i::before {
+	background: linear-gradient(135deg, #f06292, #ec407a);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	color: transparent;
+}
+
+@keyframes iconPulse {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.05); }
+}
+
+.box-info li:hover i {
+	transform: scale(1.1) rotate(5deg);
+	animation-play-state: paused;
+}
+
+.box-info .text h3 {
+	margin-bottom: 8px;
+	font-size: clamp(18px, 4vw, 24px);
+	color: #2c3e50;
+	font-weight: 600;
+	transition: color 0.3s ease;
+}
+
+.box-info li:hover .text h3 {
+	color: #3498db;
+}
+
+.box-info .text p {
+	font-size: clamp(12px, 2.5vw, 14px);
+	color: #7f8c8d;
+	transition: color 0.3s ease;
+	line-height: 1.4;
+}
+
+.box-info li:hover .text p {
+	color: #5d6d7e;
+}
+
+/* Quick Views */
+.quick-views {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: clamp(15px, 3vw, 25px);
+}
+
+.quick-views > div {
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(10px);
+	border-radius: 16px;
+	padding: clamp(18px, 4vw, 25px);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+	transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+	position: relative;
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	animation: fadeInScale 0.6s ease-out;
+	animation-fill-mode: both;
+}
+
+.quick-views > div:nth-child(1) { animation-delay: 0.2s; }
+.quick-views > div:nth-child(2) { animation-delay: 0.4s; }
+.quick-views > div:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes fadeInScale {
+	from {
+		opacity: 0;
+		transform: scale(0.8);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+.quick-views > div::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 4px;
+	background: linear-gradient(90deg, #f06292, #ec407a, #3498db);
+	border-radius: 16px 16px 0 0;
+	transform: scaleX(0);
+	transition: transform 0.4s ease;
+	transform-origin: left;
+}
+
+.quick-views > div:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+	background: rgba(255, 255, 255, 1);
+}
+
+.quick-views > div:hover::before {
+	transform: scaleX(1);
+}
+
+.quick-views h3 {
+	font-size: clamp(16px, 3vw, 20px);
+	color: #2c3e50;
+	margin-bottom: 15px;
+	font-weight: 600;
+	transition: all 0.3s ease;
+	position: relative;
+}
+
+.quick-views > div:hover h3 {
+	color: #3498db;
+	transform: translateX(5px);
+}
+
+.quick-views ul {
+	list-style: none;
+	padding-left: 0;
+	color: #5d6d7e;
+	font-size: clamp(13px, 2.5vw, 14px);
+	line-height: 1.7;
+}
+
+.quick-views li {
+	position: relative;
+	padding-left: 20px;
+	margin-bottom: 8px;
+	transition: all 0.3s ease;
+}
+
+.quick-views li::before {
+	content: '▸';
+	position: absolute;
+	left: 0;
+	color: #f06292;
+	font-weight: bold;
+	transition: all 0.3s ease;
+}
+
+.quick-views li:hover {
+	color: #2c3e50;
+	transform: translateX(5px);
+}
+
+.quick-views li:hover::before {
+	color: #ec407a;
+	transform: scale(1.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	.head-title {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 15px;
+	}
+	
+	.breadcrumb {
+		order: -1;
+	}
+	
+	.box-info {
+		grid-template-columns: 1fr;
+	}
+	
+	.quick-views {
+		grid-template-columns: 1fr;
+	}
+	
+	.box-info li {
+		flex-direction: column;
+		text-align: center;
+		padding: 20px;
+	}
+	
+	.box-info .text {
+		text-align: center;
+	}
+}
+
+@media (max-width: 480px) {
+	#dashboardMain {
+		padding: 15px;
+	}
+	
+	.btn-download {
+		width: 100%;
+		justify-content: center;
+		margin-top: 10px;
+	}
+	
+	.box-info li {
+		gap: 10px;
+	}
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+	
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+/* Focus styles for accessibility */
+.btn-download:focus,
+.breadcrumb li a:focus {
+	outline: 2px solid #3498db;
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+/* Loading animation for dynamic content */
+@keyframes shimmer {
+	0% {
+		background-position: -200px 0;
+	}
+	100% {
+		background-position: calc(200px + 100%) 0;
+	}
+}
+
+.loading {
+	background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+	background-size: 200px 100%;
+	animation: shimmer 1.5s infinite;
+}
+
+/* ========================================
+   RESPONSIVE BRANDING LOGO - ALL DEVICES
+   ======================================== */
+
+/* ===== BASE BRANDING - DESKTOP ===== */
+.branding {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 12px;
+	padding: 16px 20px;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	border-bottom: 1px solid var(--glass-border);
+	background: var(--glass-bg);
+	backdrop-filter: blur(20px);
+}
+
+/* Logo/Icon */
+.branding img,
+.branding .logo {
+	width: 40px;
+	height: 40px;
+	border-radius: 8px;
+	transition: all 0.3s ease;
+	flex-shrink: 0;
+	object-fit: cover;
+}
+
+/* Brand Name */
+.branding h1,
+.branding .brand-name {
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--blue);
+	margin: 0;
+	line-height: 1.2;
+	white-space: nowrap;
+	transition: all 0.3s ease;
+	overflow: hidden;
+}
+
+/* Subtitle (optional) */
+.branding .subtitle {
+	font-size: 11px;
+	color: var(--dark-grey);
+	margin: 0;
+	line-height: 1.2;
+	white-space: nowrap;
+	overflow: hidden;
+	transition: all 0.3s ease;
+}
+
+/* Text container if using multiple lines */
+.branding .brand-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	overflow: hidden;
+}
+
+/* ===== HOVER EFFECTS - DESKTOP ONLY ===== */
+@media (hover: hover) and (pointer: fine) {
+	.branding:hover img,
+	.branding:hover .logo {
+		transform: scale(1.1) rotate(5deg);
+		filter: brightness(1.1);
+		box-shadow: 0 4px 12px rgba(30, 42, 71, 0.2);
+	}
+
+	.branding:hover h1,
+	.branding:hover .brand-name {
+		color: var(--orange);
+		transform: translateX(3px);
+	}
+
+	.branding:hover .subtitle {
+		color: var(--blue);
+	}
+}
+
+/* ===== COLLAPSED SIDEBAR STATE ===== */
+#sidebar.hide .branding {
+	justify-content: center;
+	padding: 16px 10px;
+}
+
+#sidebar.hide .branding h1,
+#sidebar.hide .branding .brand-name,
+#sidebar.hide .branding .brand-text,
+#sidebar.hide .branding .subtitle {
+	display: none;
+	opacity: 0;
+	width: 0;
+}
+
+#sidebar.hide .branding img,
+#sidebar.hide .branding .logo {
+	width: 35px;
+	height: 35px;
+}
+
+/* ========================================
+   TABLET (769px - 1024px)
+   ======================================== */
+@media screen and (max-width: 1024px) and (min-width: 769px) {
+	.branding {
+		padding: 14px 16px;
+		gap: 10px;
+	}
+	
+	.branding img,
+	.branding .logo {
+		width: 38px;
+		height: 38px;
+	}
+	
+	.branding h1,
+	.branding .brand-name {
+		font-size: 17px;
+	}
+	
+	.branding .subtitle {
+		font-size: 10px;
+	}
+}
+
+/* ========================================
+   MOBILE & SMALL TABLET (481px - 768px)
+   ======================================== */
+@media screen and (max-width: 768px) {
+	.branding {
+		padding: 12px 16px;
+		gap: 10px;
+	}
+	
+	.branding img,
+	.branding .logo {
+		width: 36px;
+		height: 36px;
+	}
+	
+	.branding h1,
+	.branding .brand-name {
+		font-size: 16px;
+	}
+	
+	.branding .subtitle {
+		font-size: 10px;
+	}
+}
+
+/* ========================================
+   MOBILE PORTRAIT (max-width: 480px)
+   ======================================== */
+@media screen and (max-width: 480px) {
+	.branding {
+		padding: 10px 12px;
+		gap: 8px;
+	}
+	
+	.branding img,
+	.branding .logo {
+		width: 32px;
+		height: 32px;
+	}
+	
+	.branding h1,
+	.branding .brand-name {
+		font-size: 14px;
+	}
+	
+	/* Hide subtitle on very small screens */
+	.branding .subtitle {
+		display: none;
+	}
+}
+
+/* ========================================
+   EXTRA SMALL DEVICES (max-width: 360px)
+   ======================================== */
+@media screen and (max-width: 360px) {
+	.branding {
+		padding: 8px 10px;
+		gap: 6px;
+	}
+	
+	.branding img,
+	.branding .logo {
+		width: 28px;
+		height: 28px;
+	}
+	
+	.branding h1,
+	.branding .brand-name {
+		font-size: 13px;
+	}
+}
+
+/* ========================================
+   LANDSCAPE MODE (max-height: 500px)
+   ======================================== */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+	.branding {
+		padding: 8px 12px;
+		gap: 8px;
+	}
+	
+	.branding img,
+	.branding .logo {
+		width: 30px;
+		height: 30px;
+	}
+	
+	.branding h1,
+	.branding .brand-name {
+		font-size: 14px;
+	}
+	
+	.branding .subtitle {
+		display: none;
+	}
+}
+
+/* ========================================
+   TOUCH DEVICES OPTIMIZATION
+   ======================================== */
+@media (hover: none) and (pointer: coarse) {
+	/* Larger tap area for touch devices */
+	.branding {
+		min-height: 60px;
+		padding: 12px 16px;
+	}
+	
+	/* Remove hover effects */
+	.branding:hover img,
+	.branding:hover .logo,
+	.branding:hover h1,
+	.branding:hover .brand-name {
+		transform: none;
+		filter: none;
+	}
+	
+	/* Add tap/active state instead */
+	.branding:active {
+		background: rgba(30, 42, 71, 0.05);
+	}
+	
+	.branding:active img,
+	.branding:active .logo {
+		transform: scale(0.95);
+	}
+}
+
+/* ========================================
+   HIGH DPI DISPLAYS (Retina)
+   ======================================== */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+	.branding img,
+	.branding .logo {
+		image-rendering: -webkit-optimize-contrast;
+		image-rendering: crisp-edges;
+	}
+}
+
+/* ========================================
+   DARK MODE SUPPORT (Optional)
+   ======================================== */
+@media (prefers-color-scheme: dark) {
+	.branding {
+		background: rgba(0, 0, 0, 0.3);
+		border-bottom-color: rgba(255, 255, 255, 0.1);
+	}
+	
+	.branding h1,
+	.branding .brand-name {
+		color: #ffffff;
+	}
+	
+	.branding .subtitle {
+		color: rgba(255, 255, 255, 0.6);
+	}
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+/* Focus state for keyboard navigation */
+.branding:focus-visible,
+.branding a:focus-visible {
+	outline: 2px solid var(--blue);
+	outline-offset: 2px;
+	border-radius: 8px;
+}
+
+/* Reduced motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+	.branding,
+	.branding *,
+	.branding img,
+	.branding .logo,
+	.branding h1,
+	.branding .brand-name {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+@media print {
+	.branding {
+		padding: 8px;
+		border: none;
+		background: none;
+	}
+	
+	.branding img,
+	.branding .logo {
+		width: 30px;
+		height: 30px;
+	}
+	
+	.branding h1,
+	.branding .brand-name {
+		font-size: 14px;
+		color: #000;
+	}
+	
+	.branding .subtitle {
+		display: none;
+	}
+}

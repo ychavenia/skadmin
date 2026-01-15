@@ -1,0 +1,314 @@
+/* Account Modal Styles */
+.account-modal {
+  display: none;
+  position: fixed;
+  z-index: 1050;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.account-modal-content {
+  background: linear-gradient(135deg, #f8fafc 0%, #e3f2fd 100%);
+  margin: auto;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 90vh;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  border: 1px solid rgba(33, 150, 243, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Top accent line */
+.account-modal-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--blue), #4fc3f7, #03a9f4, var(--blue));
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+  z-index: 1;
+}
+
+.account-modal-header {
+  padding: 25px 30px;
+  padding-top: 30px;
+  border-bottom: 2px solid rgba(33, 150, 243, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.account-modal-header h3 {
+  margin: 0;
+  font-size: 24px;
+  color: var(--dark);
+  font-weight: 700;
+  font-family: var(--poppins);
+  position: relative;
+  padding-left: 20px;
+  letter-spacing: -0.5px;
+}
+
+.account-modal-header h3::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 24px;
+  background: linear-gradient(135deg, var(--blue), #4fc3f7);
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(33, 150, 243, 0.3);
+}
+
+.account-modal-close {
+  font-size: 28px;
+  font-weight: bold;
+  color: #aaa;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: all 0.3s ease;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.account-modal-close:hover {
+  color: var(--blue);
+  background: rgba(33, 150, 243, 0.1);
+  transform: rotate(90deg);
+}
+
+.account-modal-body {
+  padding: 30px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-family: var(--poppins);
+}
+
+.form-group .form-control {
+  padding: 12px 16px;
+  border: 2px solid #1E2A47;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: var(--lato);
+  font-weight: 500;
+  background: #ffffff;
+  color: var(--dark);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  box-shadow: 0 2px 4px rgba(30, 42, 71, 0.1);
+}
+
+.form-group .form-control:focus {
+  border-color: var(--blue);
+  outline: none;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1), 0 4px 8px rgba(33, 150, 243, 0.1);
+}
+
+.form-group .form-control:hover:not(:read-only):not(:disabled) {
+  border-color: #4a5568;
+  box-shadow: 0 3px 6px rgba(30, 42, 71, 0.15);
+}
+
+.form-group .form-control:read-only,
+.form-group .form-control:disabled {
+  background: rgba(249, 249, 249, 0.9);
+  cursor: not-allowed;
+  border-color: #cbd5e0;
+}
+
+.account-modal-footer {
+  padding: 20px 30px;
+  border-top: 2px solid rgba(33, 150, 243, 0.15);
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.btn-view {
+  padding: 8px 16px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--poppins);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 6px rgba(33, 150, 243, 0.2);
+}
+
+.btn-view:hover {
+  background: #1976d2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(33, 150, 243, 0.3);
+}
+
+.btn-deactivate {
+  padding: 8px 16px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--poppins);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 6px rgba(220, 53, 69, 0.2);
+}
+
+.btn-deactivate:hover {
+  background: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(220, 53, 69, 0.4);
+}
+
+.btn-close-modal {
+  padding: 12px 24px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--poppins);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
+}
+
+.btn-close-modal:hover {
+  background: #1976d2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .account-modal-content {
+    width: 95%;
+  }
+
+  .account-modal-header {
+    padding: 20px 25px;
+    padding-top: 25px;
+  }
+
+  .account-modal-header h3 {
+    font-size: 20px;
+  }
+
+  .account-modal-body {
+    padding: 25px;
+  }
+
+  .account-modal-footer {
+    padding: 15px 25px;
+    flex-wrap: wrap;
+  }
+
+  .btn-view,
+  .btn-deactivate,
+  .btn-close-modal {
+    font-size: 13px;
+    padding: 10px 18px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .account-modal-content {
+    width: 98%;
+  }
+
+  .account-modal-header {
+    padding: 18px 20px;
+    padding-top: 22px;
+  }
+
+  .account-modal-header h3 {
+    font-size: 18px;
+  }
+
+  .account-modal-body {
+    padding: 20px;
+  }
+
+  .form-group label {
+    font-size: 11px;
+  }
+
+  .form-group .form-control {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .account-modal-footer {
+    padding: 12px 20px;
+  }
+
+  .btn-view,
+  .btn-deactivate,
+  .btn-close-modal {
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+}

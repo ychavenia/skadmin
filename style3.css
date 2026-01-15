@@ -1,0 +1,494 @@
+/* Track SK Attendance Section */
+#trackAttendanceSection {
+    background: linear-gradient(135deg, #f8fafc 0%, #e3f2fd 100%);
+    padding: 35px 40px;
+    margin: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    max-width: 1400px;
+    font-family: var(--lato);
+    box-sizing: border-box;
+    position: relative;
+    border: 1px solid rgba(33, 150, 243, 0.15);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+/* Sidebar Toggle Adjustments */
+.sidebar-hidden #trackAttendanceSection,
+.sidebar-collapsed #trackAttendanceSection {
+    max-width: calc(100vw - 70px);
+    margin-left: 35px;
+    margin-right: 35px;
+    width: auto;
+}
+
+.sidebar-expanded #trackAttendanceSection {
+    max-width: calc(100vw - 320px);
+    margin-left: 25px;
+    margin-right: 25px;
+}
+
+/* Alternative classes kung iba yung naming convention */
+body.sidebar-closed #trackAttendanceSection,
+body.menu-collapsed #trackAttendanceSection,
+.main-content.expanded #trackAttendanceSection {
+    max-width: calc(100vw - 70px);
+    margin-left: 35px;
+    margin-right: 35px;
+    width: auto;
+}
+
+body.sidebar-open #trackAttendanceSection,
+body.menu-expanded #trackAttendanceSection,
+.main-content.collapsed #trackAttendanceSection {
+    max-width: calc(100vw - 320px);
+    margin-left: 25px;
+    margin-right: 25px;
+}
+
+#trackAttendanceSection:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    border-color: rgba(33, 150, 243, 0.25);
+}
+
+#trackAttendanceSection::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue), #4fc3f7, #03a9f4, var(--blue));
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+    z-index: 1;
+}
+
+/* Header */
+#trackAttendanceSection .head-title {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 35px;
+    font-family: var(--poppins);
+}
+
+#trackAttendanceSection .head-title h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark);
+    position: relative;
+    padding-left: 20px;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+}
+
+#trackAttendanceSection .head-title h1::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 24px;
+    background: linear-gradient(135deg, var(--blue), #4fc3f7);
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(33, 150, 243, 0.3);
+}
+
+.head-title .subtitle {
+    font-size: 0.8rem;
+    color: #777;
+    display: inline-block;
+    margin-left: 0px;
+    font-weight: normal;
+}
+
+/* Filter Section - Consistent with form-group and input styling */
+.filter-section {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(33, 150, 243, 0.1);
+}
+
+.filter-section label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--poppins);
+}
+
+#trackAttendanceSection select,
+#trackAttendanceSection .filter-section select {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 5px 0 10px 0;
+    border: 2px solid #1E2A47;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--lato);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    color: var(--dark);
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(30, 42, 71, 0.1);
+}
+
+#trackAttendanceSection select:focus,
+#trackAttendanceSection .filter-section select:focus {
+    border-color: var(--blue);
+    outline: none;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1), 0 4px 8px rgba(33, 150, 243, 0.1);
+}
+
+#trackAttendanceSection select:hover,
+#trackAttendanceSection .filter-section select:hover {
+    border-color: #4a5568;
+    box-shadow: 0 3px 6px rgba(30, 42, 71, 0.15);
+}
+
+/* Filters */
+#trackAttendanceSection .filters {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(33, 150, 243, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: end;
+}
+
+#trackAttendanceSection .filters input,
+#trackAttendanceSection .filters select {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 5px 0 10px 0;
+    border: 2px solid #1E2A47;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--lato);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    color: var(--dark);
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(30, 42, 71, 0.1);
+}
+
+#trackAttendanceSection .filters input:focus,
+#trackAttendanceSection .filters select:focus {
+    border-color: var(--blue);
+    outline: none;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1), 0 4px 8px rgba(33, 150, 243, 0.1);
+}
+
+#trackAttendanceSection .filters input:hover,
+#trackAttendanceSection .filters select:hover {
+    border-color: #4a5568;
+    box-shadow: 0 3px 6px rgba(30, 42, 71, 0.15);
+}
+
+/* Table */
+#trackAttendanceSection table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+#trackAttendanceSection table th {
+    background: var(--blue);
+    color: white;
+    padding: 15px 12px;
+    text-align: left;
+    font-family: var(--poppins);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#trackAttendanceSection table td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    font-family: var(--lato);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+#trackAttendanceSection table tr:hover {
+    background: #f8fafc;
+}
+
+#trackAttendanceSection table tr:last-child td {
+    border-bottom: none;
+}
+
+#trackAttendanceSection table td input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: var(--lato);
+    background: #ffffff;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+#trackAttendanceSection table td input[type="text"]:focus {
+    border-color: var(--blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+#trackAttendanceSection table td img {
+    border-radius: 6px;
+    margin-right: 8px;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+#trackAttendanceSection table td img:hover {
+    transform: scale(1.1);
+    border-color: var(--blue);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+#trackAttendanceSection table td span {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #059669;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 4px 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Buttons */
+#trackAttendanceSection .btn-primary,
+#trackAttendanceSection .btn-danger {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 8px;
+    transition: all 0.3s ease;
+    font-family: var(--poppins);
+}
+
+#trackAttendanceSection .btn-primary {
+    background: #10b981;
+    color: white;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+#trackAttendanceSection .btn-primary:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+#trackAttendanceSection .btn-danger {
+    background: var(--red);
+    color: white;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+#trackAttendanceSection .btn-danger:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+/* Status Badges */
+#trackAttendanceSection .status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    text-align: center;
+    min-width: 60px;
+}
+
+.status-badge.pending {
+    background: #fbbf24;
+    color: white;
+}
+
+.status-badge.approved {
+    background: #10b981;
+    color: white;
+}
+
+.status-badge.rejected {
+    background: var(--red);
+    color: white;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+    #trackAttendanceSection {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    
+    #trackAttendanceSection .filters {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    #trackAttendanceSection table {
+        min-width: 900px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #trackAttendanceSection {
+        margin: 25px 18px;
+        padding: 30px 25px;
+    }
+
+    #trackAttendanceSection .head-title h1 {
+        font-size: 24px;
+    }
+
+    #trackAttendanceSection .filters,
+    #trackAttendanceSection .filter-section {
+        padding: 20px;
+    }
+
+    #trackAttendanceSection table {
+        display: block;
+        border-radius: 8px;
+    }
+
+    #trackAttendanceSection table thead {
+        display: none;
+    }
+
+    #trackAttendanceSection table tbody {
+        display: block;
+    }
+
+    #trackAttendanceSection table tr {
+        display: block;
+        margin-bottom: 20px;
+        background: white;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(33, 150, 243, 0.1);
+    }
+
+    #trackAttendanceSection table td {
+        display: block;
+        text-align: left;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(33, 150, 243, 0.05);
+        position: relative;
+        padding-left: 120px;
+    }
+
+    #trackAttendanceSection table td:last-child {
+        border-bottom: none;
+        padding-top: 15px;
+        margin-top: 10px;
+        border-top: 1px solid rgba(33, 150, 243, 0.1);
+        padding-left: 0;
+        text-align: center;
+    }
+
+    #trackAttendanceSection table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        top: 8px;
+        font-weight: 600;
+        color: var(--dark);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        width: 110px;
+        font-family: var(--poppins);
+    }
+
+    #trackAttendanceSection table td[data-label="Actions"]::before {
+        display: none;
+    }
+
+    #trackAttendanceSection .btn-primary,
+    #trackAttendanceSection .btn-danger {
+        margin: 5px;
+        padding: 10px 16px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #trackAttendanceSection {
+        margin: 20px 12px;
+        padding: 25px 18px;
+    }
+
+    #trackAttendanceSection .head-title h1 {
+        font-size: 20px;
+    }
+
+    #trackAttendanceSection .filters,
+    #trackAttendanceSection .filter-section {
+        padding: 15px;
+    }
+
+    #trackAttendanceSection .filters input,
+    #trackAttendanceSection .filters select,
+    #trackAttendanceSection .filter-section select {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    #trackAttendanceSection table tr {
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    #trackAttendanceSection table td {
+        padding-left: 100px;
+        font-size: 12px;
+    }
+
+    #trackAttendanceSection table td::before {
+        width: 90px;
+        font-size: 10px;
+    }
+
+    #trackAttendanceSection .btn-primary,
+    #trackAttendanceSection .btn-danger {
+        font-size: 11px;
+        padding: 8px 12px;
+    }
+}

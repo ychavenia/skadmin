@@ -1,0 +1,451 @@
+/* CREATE MEETING SECTION */
+#createMeetingSection {
+    background: linear-gradient(135deg, #f8fafc 0%, #e3f2fd 100%);
+    padding: 35px 40px; /* Matched Profile Settings padding */
+    margin: 30px 25px; /* Matched Profile Settings margin */
+    border-radius: 16px; /* Matched Profile Settings border-radius */
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12); /* Matched Profile Settings box-shadow */
+    max-width: 1400px;
+    font-family: var(--lato);
+    box-sizing: border-box;
+    position: relative;
+    border: 1px solid rgba(33, 150, 243, 0.15); /* Matched Profile Settings border */
+    backdrop-filter: blur(10px); /* Matched Profile Settings backdrop-filter */
+    overflow: hidden; /* Ensures ::before element respects border-radius */
+    transition: all 0.3s ease; /* Smooth hover effects */
+}
+
+/* Hover effect for the create meeting container */
+#createMeetingSection:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+}
+
+/* Top accent line */
+#createMeetingSection::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Simplified positioning */
+    height: 4px; /* Matched Profile Settings height */
+    background: linear-gradient(90deg, var(--blue), #4fc3f7, #03a9f4, var(--blue)); /* Matched Profile Settings gradient */
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3); /* Matched Profile Settings box-shadow */
+    z-index: 1; /* Ensures accent line appears above other elements */
+}
+
+/* Header styling */
+#createMeetingSection .head-title {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 35px; /* Matched Profile Settings margin-bottom */
+    font-family: var(--poppins);
+}
+
+#createMeetingSection .head-title h1 {
+    font-size: 28px; /* Matched Profile Settings h1 font-size */
+    font-weight: 700;
+    color: var(--dark);
+    position: relative;
+    padding-left: 20px; /* Matched Profile Settings h1 padding-left */
+    margin: 0 0 8px 0; /* Matched Profile Settings h1 margin */
+    letter-spacing: -0.5px; /* Matched Profile Settings h1 letter-spacing */
+}
+
+#createMeetingSection .head-title h1::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px; /* Matched Profile Settings h1::before width */
+    height: 24px; /* Matched Profile Settings h1::before height */
+    background: linear-gradient(135deg, var(--blue), #4fc3f7); /* Matched Profile Settings h1::before background */
+    border-radius: 3px; /* Matched Profile Settings h1::before border-radius */
+    box-shadow: 0 2px 6px rgba(33, 150, 243, 0.3); /* Matched Profile Settings h1::before box-shadow */
+}
+
+/* Form styling - Matched #postForm */
+#meetingForm {
+    background: rgba(255, 255, 255, 0.7); /* Matched #postForm background */
+    padding: 25px; /* Matched #postForm padding */
+    border-radius: 10px; /* Matched #postForm border-radius */
+    margin-bottom: 20px; /* Matched #postForm margin-bottom */
+    border: 1px solid rgba(33, 150, 243, 0.1); /* Matched #postForm border */
+}
+
+/* Form groups - Matched .form-group */
+#meetingForm .form-group {
+    margin-bottom: 25px; /* Matched .form-group margin-bottom */
+    position: relative; /* Matched .form-group position */
+}
+
+#meetingForm .form-group label {
+    display: block; /* Matched .form-group label display */
+    font-size: 12px; /* Matched .form-group label font-size */
+    font-weight: 600; /* Matched .form-group label font-weight */
+    color: var(--dark); /* Matched .form-group label color */
+    margin-bottom: 8px; /* Matched .form-group label margin-bottom */
+    text-transform: uppercase; /* Matched .form-group label text-transform */
+    letter-spacing: 0.5px; /* Matched .form-group label letter-spacing */
+    font-family: var(--poppins); /* Matched .form-group label font-family */
+}
+
+/* Input styling - Matched #addPostSection input[type="date"] and select */
+#createMeetingSection input[type="text"],
+#createMeetingSection input[type="date"],
+#createMeetingSection input[type="time"] {
+    width: 100%; /* Matched width */
+    padding: 12px 16px; /* Matched padding */
+    margin: 5px 0 10px 0; /* Matched margin */
+    border: 2px solid #1E2A47; /* Matched border */
+    border-radius: 8px; /* Matched border-radius */
+    font-size: 14px; /* Matched font-size */
+    font-family: var(--lato); /* Matched font-family */
+    font-weight: 500; /* Matched font-weight */
+    transition: all 0.3s ease; /* Matched transition */
+    box-sizing: border-box; /* Matched box-sizing */
+    color: var(--dark); /* Matched color */
+    background: #ffffff; /* Matched background */
+    box-shadow: 0 2px 4px rgba(30, 42, 71, 0.1); /* Matched box-shadow */
+}
+
+/* Focus effects - Matched #addPostSection input[type="date"]:focus and select:focus */
+#createMeetingSection input[type="text"]:focus,
+#createMeetingSection input[type="date"]:focus,
+#createMeetingSection input[type="time"]:focus {
+    border-color: var(--blue); /* Matched border-color */
+    outline: none; /* Matched outline */
+    background: #ffffff; /* Matched background */
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1), 0 4px 8px rgba(33, 150, 243, 0.1); /* Matched box-shadow */
+}
+
+/* Hover effects - Matched #addPostSection input[type="date"]:hover and select:hover */
+#createMeetingSection input[type="text"]:hover,
+#createMeetingSection input[type="date"]:hover,
+#createMeetingSection input[type="time"]:hover {
+    border-color: #4a5568; /* Matched border-color */
+    box-shadow: 0 3px 6px rgba(30, 42, 71, 0.15); /* Matched box-shadow */
+}
+
+/* Textarea styling - Matched #addPostSection textarea */
+#createMeetingSection textarea {
+    width: 100%; /* Matched width */
+    min-height: 120px; /* Matched min-height */
+    font-family: var(--lato); /* Matched font-family */
+    line-height: 1.5; /* Matched line-height */
+    background: #ffffff; /* Matched background */
+    border: 2px solid #1E2A47; /* Matched border */
+    border-radius: 8px; /* Matched border-radius */
+    padding: 16px; /* Matched padding */
+    margin: 8px 0; /* Matched margin */
+    font-size: 14px; /* Matched font-size */
+    font-weight: 500; /* Matched font-weight */
+    color: var(--dark); /* Matched color */
+    resize: vertical; /* Matched resize */
+    box-shadow: 0 2px 4px rgba(30, 42, 71, 0.1); /* Matched box-shadow */
+    box-sizing: border-box; /* Matched box-sizing */
+    transition: all 0.3s ease; /* Matched transition */
+}
+
+#createMeetingSection textarea::placeholder {
+    color: rgba(30, 42, 71, 0.5); /* Matched placeholder color */
+    font-weight: 400; /* Matched placeholder font-weight */
+}
+
+#createMeetingSection textarea:focus {
+    border-color: var(--blue); /* Matched border-color */
+    outline: none; /* Matched outline */
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1), 0 4px 8px rgba(33, 150, 243, 0.1); /* Matched box-shadow */
+}
+
+#createMeetingSection textarea:hover {
+    border-color: #4a5568; /* Matched border-color */
+    box-shadow: 0 3px 6px rgba(30, 42, 71, 0.15); /* Matched box-shadow */
+}
+
+/* Submit Button styling - Matched #addPostSection .form-group button */
+#meetingForm .form-group button[type="submit"] {
+    padding: 12px 24px; /* Matched padding */
+    margin-top: 10px; /* Matched margin-top */
+    border: none; /* Matched border */
+    border-radius: 8px; /* Matched border-radius */
+    font-size: 14px; /* Matched font-size */
+    font-weight: 600; /* Matched font-weight */
+    background: var(--blue); /* Matched background */
+    color: white; /* Matched color */
+    cursor: pointer; /* Matched cursor */
+    font-family: var(--poppins); /* Matched font-family */
+    transition: all 0.3s ease; /* Matched transition */
+    min-width: 120px; /* Matched min-width */
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3); /* Matched box-shadow */
+    letter-spacing: 0.3px; /* Matched letter-spacing */
+    display: flex; /* Matched display */
+    align-items: center; /* Matched align-items */
+    justify-content: center; /* Matched justify-content */
+    gap: 8px; /* Matched gap */
+}
+
+#meetingForm .form-group button[type="submit"]:hover {
+    background: #1976d2; /* Matched hover background */
+    transform: translateY(-2px); /* Matched hover transform */
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4); /* Matched hover box-shadow */
+}
+
+#meetingForm .form-group button[type="submit"]:active {
+    transform: translateY(0); /* Matched active transform */
+}
+
+
+/* Meetings List Section - Matched .post-list */
+#meetingList {
+    background: rgba(255, 255, 255, 0.7); /* Matched background */
+    padding: 25px; /* Matched padding */
+    border-radius: 10px; /* Matched border-radius */
+    margin-top: 20px; /* Matched margin-top */
+    border: 1px solid rgba(33, 150, 243, 0.1); /* Matched border */
+}
+
+#meetingList h2 {
+    font-family: var(--poppins); /* Matched font-family */
+    font-size: 20px; /* Matched font-size */
+    font-weight: 600; /* Matched font-weight */
+    color: var(--dark); /* Matched color */
+    margin-bottom: 20px; /* Matched margin-bottom */
+    padding-bottom: 10px; /* Matched padding-bottom */
+    border-bottom: 2px solid rgba(33, 150, 243, 0.1); /* Matched border-bottom */
+}
+
+/* Filter by Date Input in list - Matched previous inputs */
+#meetingList .form-group {
+    margin-bottom: 25px; /* Consistent form-group spacing */
+    position: relative;
+}
+
+#meetingList .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--poppins);
+}
+
+#meetingList input[type="date"]#filterDate {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 5px 0 10px 0;
+    border: 2px solid #1E2A47;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--lato);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    color: var(--dark);
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(30, 42, 71, 0.1);
+}
+
+#meetingList input[type="date"]#filterDate:focus {
+    border-color: var(--blue);
+    outline: none;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1), 0 4px 8px rgba(33, 150, 243, 0.1);
+}
+
+#meetingList input[type="date"]#filterDate:hover {
+    border-color: #4a5568;
+    box-shadow: 0 3px 6px rgba(30, 42, 71, 0.15);
+}
+
+
+/* Table styling - Matched .post-list table */
+#meetingList table {
+    width: 100%; /* Matched width */
+    border-collapse: collapse; /* Matched border-collapse */
+    background: white; /* Matched background */
+    border-radius: 8px; /* Matched border-radius */
+    overflow: hidden; /* Matched overflow */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Matched box-shadow */
+    min-width: 700px; /* Ensures horizontal scroll for small screens */
+}
+
+#meetingList table th {
+    background: var(--blue); /* Matched background */
+    color: white; /* Matched color */
+    padding: 15px 12px; /* Matched padding */
+    text-align: left; /* Matched text-align */
+    font-family: var(--poppins); /* Matched font-family */
+    font-weight: 600; /* Matched font-weight */
+    font-size: 13px; /* Matched font-size */
+    text-transform: uppercase; /* Matched text-transform */
+    letter-spacing: 0.5px; /* Matched letter-spacing */
+}
+
+#meetingList table td {
+    padding: 12px; /* Matched padding */
+    border-bottom: 1px solid #e5e7eb; /* Matched border-bottom */
+    font-family: var(--lato); /* Matched font-family */
+    font-size: 13px; /* Matched font-size */
+    vertical-align: middle; /* Matched vertical-align */
+}
+
+#meetingList table tr:hover {
+    background: #f8fafc; /* Matched background */
+}
+
+/* Action buttons in table - Matched .post-list .btn-secondary, .btn-danger */
+#meetingList .btn-secondary,
+#meetingList .btn-danger {
+    padding: 6px 12px; /* Matched padding */
+    border: none; /* Matched border */
+    border-radius: 4px; /* Matched border-radius */
+    font-size: 11px; /* Matched font-size */
+    font-weight: 600; /* Matched font-weight */
+    cursor: pointer; /* Matched cursor */
+    margin-right: 5px; /* Matched margin-right */
+    transition: all 0.3s ease; /* Matched transition */
+}
+
+#meetingList .btn-secondary {
+    background: #6b7280; /* Matched background */
+    color: white; /* Matched color */
+}
+
+#meetingList .btn-secondary:hover {
+    background: #4b5563; /* Matched hover background */
+}
+
+#meetingList .btn-danger {
+    background: var(--red); /* Matched background */
+    color: white; /* Matched color */
+}
+
+#meetingList .btn-danger:hover {
+    background: #dc2626; /* Matched hover background */
+}
+
+/* Responsive Design - Matched all previous sections */
+@media screen and (max-width: 768px) {
+    #createMeetingSection {
+        margin: 25px 18px; /* Matched Profile Settings margin */
+        padding: 30px 25px; /* Matched Profile Settings padding */
+    }
+
+    #createMeetingSection .head-title h1 {
+        font-size: 24px; /* Matched Profile Settings h1 font-size */
+    }
+
+    #meetingForm {
+        padding: 20px 15px; /* Matched #postForm padding for 768px */
+    }
+
+    #createMeetingSection input[type="text"],
+    #createMeetingSection input[type="date"],
+    #createMeetingSection input[type="time"] {
+        padding: 10px 14px; /* Matched input padding for 768px */
+        font-size: 13px; /* Matched input font-size for 768px */
+    }
+
+    #createMeetingSection textarea {
+        padding: 14px; /* Adjusted padding */
+        font-size: 13px; /* Matched font-size */
+        min-height: 100px; /* Adjusted min-height */
+    }
+
+    #meetingForm .form-group button[type="submit"] {
+        padding: 10px 20px; /* Matched button padding for 768px */
+        font-size: 13px; /* Matched button font-size for 768px */
+    }
+
+    #meetingList {
+        padding: 20px 15px; /* Matched .post-list padding for 768px */
+    }
+
+    #meetingList h2 {
+        font-size: 18px; /* Matched h2 font-size for 768px */
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+    }
+
+    #meetingList input[type="date"]#filterDate {
+        padding: 10px 14px; /* Matched filter input padding for 768px */
+        font-size: 13px; /* Matched filter input font-size for 768px */
+    }
+
+    #meetingList table th,
+    #meetingList table td {
+        padding: 10px 8px; /* Matched table cell padding for 768px */
+        font-size: 12px; /* Matched table cell font-size for 768px */
+    }
+
+    #meetingList .btn-secondary,
+    #meetingList .btn-danger {
+        padding: 5px 10px; /* Matched table button padding for 768px */
+        font-size: 10px; /* Matched table button font-size for 768px */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #createMeetingSection {
+        margin: 20px 12px; /* Matched Profile Settings margin */
+        padding: 25px 18px; /* Matched Profile Settings padding */
+    }
+
+    #createMeetingSection .head-title h1 {
+        font-size: 20px; /* Matched Profile Settings h1 font-size */
+    }
+
+    #meetingForm {
+        padding: 15px; /* Matched #postForm padding for 480px */
+    }
+
+    #createMeetingSection input[type="text"],
+    #createMeetingSection input[type="date"],
+    #createMeetingSection input[type="time"] {
+        padding: 8px 12px; /* Matched input padding for 480px */
+        font-size: 13px; /* Matched input font-size for 480px */
+    }
+
+    #createMeetingSection textarea {
+        padding: 12px; /* Adjusted padding */
+        min-height: 100px; /* Matched min-height */
+        font-size: 13px; /* Matched font-size */
+    }
+
+    #meetingForm .form-group button[type="submit"] {
+        padding: 10px 18px; /* Adjusted button padding */
+        font-size: 12px; /* Adjusted button font-size */
+    }
+
+    #meetingList {
+        padding: 15px; /* Matched .post-list padding for 480px */
+    }
+
+    #meetingList h2 {
+        font-size: 16px; /* Matched h2 font-size for 480px */
+        margin-bottom: 12px;
+        padding-bottom: 6px;
+    }
+
+    #meetingList input[type="date"]#filterDate {
+        padding: 8px 12px; /* Matched filter input padding for 480px */
+        font-size: 12px; /* Matched filter input font-size for 480px */
+    }
+
+    #meetingList table th,
+    #meetingList table td {
+        font-size: 11px; /* Matched table cell font-size for 480px */
+    }
+
+    #meetingList .btn-secondary,
+    #meetingList .btn-danger {
+        padding: 4px 8px; /* Matched table button padding for 480px */
+        font-size: 9px; /* Matched table button font-size for 480px */
+        margin-right: 3px;
+    }
+}

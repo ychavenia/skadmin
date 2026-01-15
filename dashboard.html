@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>U-Hub SK Admin</title>
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="style1.css">
+	<link rel="stylesheet" href="style2.css">
+	<link rel="stylesheet" href="style3.css">
+	<link rel="stylesheet" href="style4.css">
+	<link rel="stylesheet" href="style5.css">
+	<link rel="stylesheet" href="style6.css">
+	<link rel="stylesheet" href="style7.css">
+	<link rel="stylesheet" href="style8.css">
+	<link rel="stylesheet" href="style9.css">
+	<link rel="stylesheet" href="style10.css">
+	<link rel="stylesheet" href="style11.css">
+	<link rel="stylesheet" href="style12.css">
+	<link rel="stylesheet" href="message.css">
+	<link rel="stylesheet" href="dd.css">
+	<link rel="stylesheet" href="sk_accounts.css">
+	<link rel="stylesheet" href="document request detail.css">
+	<link rel="stylesheet" href="full_disclosure.css">
+</head>
+<body>
+	<!-- SIDEBAR -->
+	<section id="sidebar">
+		<div class="d-flex justify-content-between align-items-center">
+			<div class="branding d-flex align-items-center gap-2">
+				<img src="/website/img/logo.png" alt="SK Logo" width="48" height="48" class="rounded-circle shadow-sm" />
+				<h1 class="h5 m-0 fw-bold text-white">U-Hub SK</h1>
+			</div>
+		</div>
+		
+		<ul class="side-menu top">
+			<li class="active">
+				<a href="#" id="dashboardBtn">
+					<i class="bx bxs-dashboard"></i>
+					<span class="text">Dashboard</span>
+				</a>
+			</li>
+			<li>
+				<a href="#" id="postsBtn">
+					<i class="bx bxs-pencil"></i>
+					<span class="text">Posts Announcements</span>
+				</a>
+			</li>
+			<li>
+				<a href="#" id="sidebarNotificationsBtn">
+					<i class="bx bxs-bell"></i>
+					<span class="text">Notifications</span>
+				</a>
+			</li>
+			<li>
+				<a href="#" id="certificatesBtn">
+					<i class='bx bxs-file me-2'></i>
+					<span class="text">Document Requests</span>
+				</a>
+			</li>			  
+			<li>
+				<a href="#" id="trackAttendanceBtn">
+					<i class="bx bxs-book"></i>
+					<span class="text">Track SK Attendance</span>
+				</a>
+			</li>
+			<li class="dropdown">
+				<a href="javascript:void(0)" class="dropdown-toggle">
+					<i class="bx bxs-folder"></i>
+					<span class="text">SK Files</span>
+					<i class="bx bx-chevron-down dropdown-icon"></i>
+				</a>
+				<ul class="dropdown-menu">
+					<li>
+						<a href="#" id="annualBudgetBtn">
+							<i class="bx bxs-file"></i>
+							<span class="text">Annual Budget</span>
+						</a>
+					</li>
+					<li>
+						<a href="#" id="full-disclosure-link">
+							<i class="bx bxs-file-doc"></i>
+							<span class="text">Full Disclosure</span>
+						</a>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a href="#" id="viewSKMembersBtn" style="position: relative;">
+					<i class="bx bxs-message"></i>
+					<span class="text">Messages</span>
+					<span id="unreadCount" class="unread-badge" style="display:none;">0</span>
+				</a>
+			</li>			  
+			<li>
+				<a href="#" id="viewAccountsBtn">
+					<i class="bx bxs-user-detail"></i>
+					<span class="text">View Total SK Accounts</span>
+				</a>
+			</li>			  		  
+			<li>
+				<a href="#" id="approveLogbooksBtn">
+					<i class="bx bx-clipboard"></i>
+					<span class="text">SK Logbooks</span>
+				</a>
+			</li>			  
+			<li>
+				<a href="#" id="createMeetingBtn">
+					<i class="bx bxs-calendar-event"></i>
+					<span class="text">Create Meetings</span>
+				</a>
+			</li>			  				  
+			<li>
+				<a href="#" id="profileSettingsBtn">
+					<i class="bx bxs-user"></i>
+					<span class="text">Profile</span>
+				</a>
+			</li>
+		</ul>
+		
+		<ul class="side-menu">
+			<li>
+				<a href="#" id="logout_link">
+					<i class="bx bxs-log-out-circle"></i>
+					<span class="text">Logout</span>
+				</a>
+			</li>
+		</ul>
+	</section>
+	<!-- END SIDEBAR -->
+
+	<!-- CONTENT -->
+	<section id="content">
+		<!-- NAVBAR -->
+		<nav>
+			<i class="bx bx-menu"></i>
+			<a href="#" class="nav-link">Categories</a>
+			<form action="#">
+				<div class="form-input">
+					<input type="search" placeholder="Search...">
+					<button type="submit" class="search-btn">
+						<i class="bx bx-search"></i>
+					</button>
+				</div>
+			</form>
+			
+			<input type="checkbox" id="switch-mode" hidden>
+			<label for="switch-mode" class="switch-mode"></label>
+			
+			<a href="#" class="notification" id="notificationsBtn">
+				<i class="bx bxs-bell"></i>
+				<span class="num">8</span>
+			</a>
+			
+			<a href="#" class="profile" id="profileIcon">
+				<img src="img/people.png" alt="Profile Picture">
+			</a>
+		</nav>
+		<!-- END NAVBAR -->
+
+		<!-- DASHBOARD MAIN -->
+		<main id="dashboardMain">
+			<ul class="box-info">
+				<li style="--light-blue: #A5D8FF;">
+					<i class="bx bx-group"></i>
+					<div class="text">
+						<h3>1,250</h3>
+						<p>Total SK Members</p>
+					</div>
+				</li>
+				<li style="--light-blue: #FFE082;">
+					<i class="bx bx-file-find"></i>
+					<div class="text">
+						<h3>34</h3>
+						<p>Pending Certificates</p>
+					</div>
+				</li>
+				<li style="--light-blue: #FFAB91;">
+					<i class="bx bx-calendar-event"></i>
+					<div class="text">
+						<h3>12</h3>
+						<p>Upcoming Meetings</p>
+					</div>
+				</li>
+				<li style="--light-blue: #F48FB1;">
+					<i class="bx bx-bell"></i>
+					<div class="text">
+						<h3>5</h3>
+						<p>New Announcements</p>
+					</div>
+				</li>
+			</ul>
+		</main>
+
+		<!-- TRACK SK ATTENDANCE SECTION -->
+		<div id="trackAttendanceSection" class="main-section management-section" style="display: none;">
+			<div class="head-title">
+				<div class="left">
+					<h1>SK Members with Excessive Absences</h1>
+					<p class="subtitle">Members with 5 or more absences who may need follow-up for lack of participation.</p>
+				</div>
+			</div>
+
+			<!-- Filter by Barangay -->
+			<div class="form-group filter-section">
+				<label for="filterBarangay">Filter by Barangay:</label>
+				<select id="filterBarangay" name="filterBarangay">
+				  <option value="">All Barangays</option>
+				  <option value="Almacén">Almacén</option>
+				  <option value="Balagtás">Balagtás</option>
+				  <option value="Balanacan">Balanacan</option>
+				  <option value="Bulo Ibabâ">Bulo Ibabâ</option>
+				  <option value="Bulo Ilaya">Bulo Ilaya</option>
+				  <option value="Bonifacio">Bonifacio</option>
+				  <option value="Burgos">Burgos</option>
+				  <option value="Cabulihan Ibabâ">Cabulihan Ibabâ</option>
+				  <option value="Cabulihan Ilaya">Cabulihan Ilaya</option>
+				  <option value="Caigdál">Caigdál</option>
+				  <option value="F. De Jesús (Poblacion)">F. De Jesús (Poblacion)</option>
+				  <option value="General Luna">General Luna</option>
+				  <option value="Kalilayan Ibabâ">Kalilayan Ibabâ</option>
+				  <option value="Kalilayan Ilaya">Kalilayan Ilaya</option>
+				  <option value="Mabini">Mabini</option>
+				  <option value="Mairok Ibaba">Mairok Ibaba</option>
+				  <option value="Mairok Ilaya">Mairok Ilaya</option>
+				  <option value="Malvar">Malvar</option>
+				  <option value="Maputat">Maputat</option>
+				  <option value="Muliguin">Muliguin</option>
+				  <option value="Pagaguasan">Pagaguasan</option>
+				  <option value="Panaon Ibabâ">Panaon Ibabâ</option>
+				  <option value="Panaon Ilaya">Panaon Ilaya</option>
+				  <option value="Pláridel">Pláridel</option>
+				  <option value="Poctol">Poctol</option>
+				  <option value="Punta">Punta</option>
+				  <option value="R. Lapu-lapu (Poblacion)">R. Lapu-lapu</option>
+				  <option value="R. Magsaysay (Poblacion)">R. Magsaysay</option>
+				  <option value="Raja Solimán (Poblacion)">Raja Solimán</option>
+				  <option value="Rizal Ibabâ">Rizal Ibabâ</option>
+				  <option value="Rizal Ilaya">Rizal Ilaya</option>
+				  <option value="San Roque">San Roque</option>
+				  <option value="Socorro">Socorro</option>
+				  <option value="Tagumpay">Tagumpay</option>
+				  <option value="Tubas">Tubas</option>
+				  <option value="Tubigan">Tubigan</option>
+				</select>
+			  </div>
+
+			<!-- Attendance Table -->
+			<table>
+				<thead>
+					<tr>
+						<th>Full Name</th>
+						<th>Position</th>
+						<th>Barangay</th>
+						<th>Number of Absences</th>
+						<th>Contact Number</th>
+						<th>Email</th>
+						<th>Actions</th>
+					</tr>
+				</thead>
+				<tbody id="attendanceTableBody">
+					<tr>
+						<td data-label="Full Name">Leane Amparo</td>
+						<td data-label="Position">SK Chairperson</td>
+						<td data-label="Barangay">Tubas</td>
+						<td data-label="Number of Absences">6</td>
+						<td data-label="Contact Number">09123456789</td>
+						<td data-label="Email">leane@gmail.com</td>
+						<td data-label="Actions">
+							<button class="btn-primary" onclick="contactMember(1)">Contact</button>
+						</td>
+					</tr>
+					<tr>
+						<td data-label="Full Name">Domique Aquino</td>
+						<td data-label="Position">SK Secretary</td>
+						<td data-label="Barangay">Balagatas</td>
+						<td data-label="Number of Absences">5</td>
+						<td data-label="Contact Number">09124567890</td>
+						<td data-label="Email">aquino2@gmail.com</td>
+						<td data-label="Actions">
+							<button class="btn-primary" onclick="contactMember(2)">Contact</button>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<!-- ADD NEW POST ANNOUNCEMENT SECTION -->
+		<div id="addPostSection" class="main-section post-form-section" style="display: none;">
+			<div class="head-title">
+				<div class="left">
+					<h1>Create New Post</h1>
+				</div>
+			</div>
+
+			<!-- POSTS LIST SECTION -->
+			<!-- Post Form -->
+			<form id="postForm" enctype="multipart/form-data">
+				<div class="form-group">
+					<label for="postType">Post Type:</label>
+					<select id="postType" name="postType" required>
+						<option value="" disabled selected>Select post type</option>
+						<option value="Activity">Activity</option>
+						<option value="Project">Project</option>
+						<option value="Announcement">Announcement</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="description">Description:</label>
+					<textarea id="description" name="description" rows="4" placeholder="Enter description..." required></textarea>
+				</div>
+
+				<div class="form-group">
+					<label>Upload Images (multiple, optional):</label>
+					<div class="image-upload-container">
+						<span class="upload-label">📷 Select multiple images for your post</span>
+						<input type="file" name="images[]" accept="image/*" multiple>
+					</div>
+				</div>
+
+				<div class="form-group">
+					<button type="submit" class="btn btn-primary">📤 Post</button>
+				</div>
+			</form>
+
+			<div id="postList" class="post-list">
+				<h2>📄 Your Posts</h2>
+				<table>
+					<thead>
+						<tr>
+							<th>Post Type</th>
+							<th>Description</th>
+							<th>Images</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody id="postTableBody">
+						<tr>
+							<td>Activity</td>
+							<td>Sample Activity Post</td>
+							<td>
+								<img src="sample1.jpg" alt="Img1" width="50">
+								<img src="sample2.jpg" alt="Img2" width="50">
+							</td>
+							<td>
+								<button class="btn-danger">🗑️ Delete</button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- GENERATE CERTIFICATE (Request Documents) -->
+		<div id="certificatesSection" class="main-section certificate-section" style="display: none;">
+			<div class="head-title">
+				<div class="left">
+					<h1>Document Requests</h1>
+				</div>
+			</div>
+
+			<!-- Document Requests Table -->
+			<div class="logbook-table">
+				<h2>Pending Document Requests</h2>
+				<table>
+					<thead>
+						<tr>
+							<th>Full Name</th>
+							<th>Document Type</th>
+							<th>Description</th>
+							<th>Date Needed</th>
+							<th>Purpose</th>
+							<th>Status</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody id="approvedLogsTableBody">
+						<!-- Document request rows will load here via JavaScript -->
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- VIEW SK ACCOUNT -->
+		<div id="viewAccountsSection" class="main-section account-view-section" style="display: none;">
+			<div class="head-title">
+				<div class="left">
+					<h1>SK Accounts Overview</h1>
+				</div>
+			</div>
+		
+			<!-- Summary Cards -->
+			<div class="account-summary-cards">
+				<div class="card total-chair">
+					<h3>SK Chairpersons</h3>
+					<p id="totalChair">0</p>
+				</div>
+				<div class="card total-members">
+					<h3>SK Members</h3>
+					<p id="totalMembers">0</p>
+				</div>
+				<div class="card total-admins">
+					<h3>Admins</h3>
+					<p id="totalAdmins">0</p>
+				</div>
+				<div class="card total-all">
+					<h3>Total Accounts</h3>
+					<p id="totalAccounts">0</p>
+				</div>
+			</div>
+		
+			<!-- Filter by Barangay -->
+			<div class="form-group filter-section">
+				<label for="filterBarangay">Filter by Barangay:</label>
+				<select id="filterBarangay" name="filterBarangay">
+				  <option value="">All Barangays</option>
+				  <option value="Almacén">Almacén</option>
+				  <option value="Balagtás">Balagtás</option>
+				  <option value="Balanacan">Balanacan</option>
+				  <option value="Bulo Ibabâ">Bulo Ibabâ</option>
+				  <option value="Bulo Ilaya">Bulo Ilaya</option>
+				  <option value="Bonifacio">Bonifacio</option>
+				  <option value="Burgos">Burgos</option>
+				  <option value="Cabulihan Ibabâ">Cabulihan Ibabâ</option>
+				  <option value="Cabulihan Ilaya">Cabulihan Ilaya</option>
+				  <option value="Caigdál">Caigdál</option>
+				  <option value="F. De Jesús (Poblacion)">F. De Jesús (Poblacion)</option>
+				  <option value="General Luna">General Luna</option>
+				  <option value="Kalilayan Ibabâ">Kalilayan Ibabâ</option>
+				  <option value="Kalilayan Ilaya">Kalilayan Ilaya</option>
+				  <option value="Mabini">Mabini</option>
+				  <option value="Mairok Ibaba">Mairok Ibaba</option>
+				  <option value="Mairok Ilaya">Mairok Ilaya</option>
+				  <option value="Malvar">Malvar</option>
+				  <option value="Maputat">Maputat</option>
+				  <option value="Muliguin">Muliguin</option>
+				  <option value="Pagaguasan">Pagaguasan</option>
+				  <option value="Panaon Ibabâ">Panaon Ibabâ</option>
+				  <option value="Panaon Ilaya">Panaon Ilaya</option>
+				  <option value="Pláridel">Pláridel</option>
+				  <option value="Poctol">Poctol</option>
+				  <option value="Punta">Punta</option>
+				  <option value="R. Lapu-lapu (Poblacion)">R. Lapu-lapu</option>
+				  <option value="R. Magsaysay (Poblacion)">R. Magsaysay</option>
+				  <option value="Raja Solimán (Poblacion)">Raja Solimán</option>
+				  <option value="Rizal Ibabâ">Rizal Ibabâ</option>
+				  <option value="Rizal Ilaya">Rizal Ilaya</option>
+				  <option value="San Roque">San Roque</option>
+				  <option value="Socorro">Socorro</option>
+				  <option value="Tagumpay">Tagumpay</option>
+				  <option value="Tubas">Tubas</option>
+				  <option value="Tubigan">Tubigan</option>
+				</select>
+			  </div>			  
+		
+			<!-- Accounts Table -->
+			<div class="account-table-section">
+				<h2>📄 List of SK Accounts</h2>
+				<table>
+					<thead>
+						<tr>
+							<th>Full Name</th>
+							<th>Role</th>
+							<th>Barangay</th>
+							<th>Email</th>
+							<th>Date Registered</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody id="accountTableBody">
+						<tr>
+							<td>Juan Dela Cruz</td>
+							<td>SK Chairperson</td>
+							<td>Poctol</td>
+							<td>juan@example.com</td>
+							<td>2025-06-20</td>
+							<td>
+								<button class="btn-view" onclick="viewAccountDetails(1)">
+									<i class="fas fa-eye"></i> View
+								</button>
+								<button class="btn-deactivate" onclick="deactivateAccount(1)">
+									<i class="fas fa-ban"></i> Deactivate
+								</button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<!-- Modal for Account Details -->
+			<div id="accountDetailModal" class="account-modal">
+				<div class="account-modal-content">
+					<div class="account-modal-header">
+						<h3><i class="fas fa-user-circle me-2"></i>SK Account Details</h3>
+						<button class="account-modal-close" onclick="closeAccountModal()">&times;</button>
+					</div>
+					
+					<div class="account-modal-body">
+						<form id="accountDetailForm">
+							<div class="form-row">
+								<div class="form-group">
+									<label for="firstName">First Name</label>
+									<input type="text" id="firstName" class="form-control" readonly>
+								</div>
+								<div class="form-group">
+									<label for="surname">Surname</label>
+									<input type="text" id="surname" class="form-control" readonly>
+								</div>
+							</div>
+							
+							<div class="form-row">
+								<div class="form-group">
+									<label for="birthday">Birthday</label>
+									<input type="date" id="birthday" class="form-control" readonly>
+								</div>
+								<div class="form-group">
+									<label for="phoneNumber">Phone Number</label>
+									<input type="tel" id="phoneNumber" class="form-control" readonly>
+								</div>
+							</div>
+							
+							<div class="form-row">
+								<div class="form-group">
+									<label for="position">Position</label>
+									<select id="position" class="form-control" disabled>
+										<option value="">Select Position</option>
+										<option value="SK Chairperson">SK Chairperson</option>
+										<option value="SK Member">SK Member</option>
+										<option value="SK Secretary">SK Secretary</option>
+										<option value="SK Treasurer">SK Treasurer</option>
+									</select>
+								</div>
+								<div class="form-group">
+									<label for="barangay">Barangay</label>
+									<select id="barangay" class="form-control" disabled>
+										<option value="">Select Barangay</option>
+										<option value="Almacén">Almacén</option>
+										<option value="Poctol">Poctol</option>
+									</select>
+								</div>
+							</div>
+							
+							<div class="form-group">
+								<label for="email">Email</label>
+								<input type="email" id="email" class="form-control" readonly>
+							</div>
+							
+							<div class="form-group">
+								<label for="status">Status</label>
+								<input type="text" id="status" class="form-control" readonly>
+							</div>
+							
+							<div class="form-group">
+								<label for="dateRegistered">Date Registered</label>
+								<input type="text" id="dateRegistered" class="form-control" readonly>
+							</div>
+						</form>
+					</div>
+					
+					<div class="account-modal-footer">
+						<button type="button" class="btn-close-modal" onclick="closeAccountModal()">
+							Close
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<!-- APPROVE LOGBOOKS -->
+		<div id="approveLogbooksSection" class="main-section logbook-approval-section" style="display: none;">
+			<div class="head-title">
+				<div class="left">
+					<h1>Approve Logbooks</h1>
+					<p>Review and manage time in/out entries submitted by SK Members</p>
+				</div>
+			</div>
+		
+			<!-- Optional: Filter/Search -->
+			<div class="form-group">
+				<input type="text" id="searchLogbooks" placeholder="🔍 Search by name or date..." onkeyup="filterLogbookTable()">
+			</div>
+		
+			<!-- Logbook Table -->
+			<div class="logbook-table-container">
+				<table id="logbookTable">
+					<thead>
+						<tr>
+							<th>SK Member Name</th>
+							<th>Date</th>
+							<th>Time In</th>
+							<th>Time Out</th>
+							<th>Status</th>
+							<th>Purpose</th>
+							<th>Documentation</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody id="logbookTableBody">
+						<!-- JS will populate here -->
+					</tbody>
+				</table>
+			</div>
+		</div>	
+	
+		<!-- CREATE MEETING -->
+		<div id="createMeetingSection" class="main-section meeting-form-section" style="display: none;">
+			<div class="head-title">
+				<div class="left">
+					<h1>Create New Meeting</h1>
+				</div>
+			</div>
+		
+			<form id="meetingForm">
+				<div class="form-group">
+					<label for="meetingTitle">Meeting Title:</label>
+					<input type="text" id="meetingTitle" name="meetingTitle" placeholder="Enter meeting title" required>
+				</div>
+			
+				<div class="form-group">
+					<label for="meetingDate">Date:</label>
+					<input type="date" id="meetingDate" name="meetingDate" required>
+				</div>
+			
+				<div class="form-group">
+					<label for="meetingTime">Time:</label>
+					<input type="time" id="meetingTime" name="meetingTime" required>
+				</div>
+			
+				<div class="form-group">
+					<label for="meetingLocation">Location:</label>
+					<input type="text" id="meetingLocation" name="meetingLocation" placeholder="Enter location..." required>
+				</div>
+
+				<div class="form-group">
+					<label for="meetingPurpose">Agenda:</label>
+					<textarea id="meetingPurpose" name="meetingPurpose" rows="3" placeholder="Enter meeting agenda..." required></textarea>
+				</div>
+			
+				<div class="form-group">
+					<button type="submit" class="btn btn-primary">📅 Create Now</button>
+				</div>
+			</form>
+		
+			<!-- Meetings List -->
+			<div id="meetingList" class="meeting-list">
+				<h2>📋 Created Meetings</h2>
+		
+				<table>
+					<thead>
+						<tr>
+							<th>Title</th>
+							<th>Date</th>
+							<th>Time</th>
+							<th>Location</th>
+							<th>Agenda</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody id="meetingTableBody">
+						<tr>
+							<td>Youth Planning</td>
+							<td>2025-07-15</td>
+							<td>10:00 AM</td>
+							<td>Barangay Hall</td>
+							<td>Discuss upcoming SK projects</td>
+							<td>
+								<button class="btn-danger">Finish</button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>		  
+
+		<!-- View SK Members -->
+		<div id="viewSKMembersSection" class="main-section member-section" style="display: none;">
+			<div class="head-title">
+				<div class="left">
+					<h1>View Youth Anonymous Message</h1>
+					<p>View messages from youth</p>
+				</div>
+			</div>
+		
+			<!-- SK Member Card List -->
+			<div class="member-list">
+				<div class="message-list" id="anonymousMessageList">
+					<!-- Messages will load here dynamically -->
+				</div>
+			</div>
+		</div>  
+	
+		<!-- PROFILE SETTINGS SECTION -->
+		<div id="profileSettingsSection" class="main-section management-section" style="display: none;">
+			<div class="head-title">
+				<div class="left">
+					<h1>Profile Settings</h1>
+					<p>Municipality of Unisan, Quezon – SK Secretary</p>
+				</div>
+			</div>
+		
+			<div class="profile-info">
+				<h2>Personal Information
+					<button class="btn-secondary" id="editPersonalBtn">Edit</button>
+				</h2>
+		
+				<!-- Profile Picture -->
+				<div class="profile-picture-container">
+					<img src="img/JE.jpeg" alt="Profile Picture" id="profilePicture" />
+					<input type="file" id="profilePictureInput" accept="image/*" style="display:none" />
+					<button class="btn-primary" id="uploadPictureBtn">Change Picture</button>
+				</div>
+		
+				<div class="profile-details" id="profileDetailsView">
+					<p><strong>Full Name:</strong> Juanita R. Dela Cruz</p>
+					<p><strong>Position:</strong> SK Secretary</p>
+					<p><strong>Email:</strong> sksecretary.unisan@gmail.com</p>
+					<p><strong>Mobile Number:</strong> 0917-123-4567</p>
+					<p><strong>Address:</strong> Municipal Hall, Unisan, Quezon</p>
+				</div>
+		
+				<form id="profileDetailsForm" style="display:none;">
+					<label>Full Name:</label>
+					<input type="text" id="fullNameInput" value="Juanita R. Dela Cruz" />
+					
+					<label>Position:</label>
+					<input type="text" id="positionInput" value="SK Secretary" />
+					
+					<label>Email:</label>
+					<input type="email" id="emailInput" value="sksecretary.unisan@gmail.com" />
+					
+					<label>Mobile Number:</label>
+					<input type="tel" id="mobileInput" value="0917-123-4567" />
+					
+					<label>Address:</label>
+					<input type="text" id="addressInput" value="Municipal Hall, Unisan, Quezon" />
+					
+					<button type="button" class="btn-primary" id="savePersonalBtn">Save</button>
+					<button type="button" class="btn-secondary" id="cancelPersonalBtn">Cancel</button>
+				</form>
+			</div>
+		
+			<div class="additional-info">
+				<h2>SK Term Duration
+					<button class="btn-secondary" id="editTermBtn">Edit</button>
+				</h2>
+				<div id="termView">
+					<p><strong>Term Start:</strong> July 1, 2023</p>
+					<p><strong>Term End:</strong> June 30, 2026</p>
+				</div>
+				<form id="termForm" style="display:none;">
+					<label>Term Start:</label>
+					<input type="date" id="termStartInput" value="2023-07-01" />
+					<label>Term End:</label>
+					<input type="date" id="termEndInput" value="2026-06-30" />
+					<button type="button" class="btn-primary" id="saveTermBtn">Save</button>
+					<button type="button" class="btn-secondary" id="cancelTermBtn">Cancel</button>
+				</form>
+			</div>
+		
+			<div class="change-password">
+				<h2>Security</h2>
+				<button class="btn-primary" id="openChangePasswordModal">Change Password</button>
+			</div>
+		</div>
+
+		<!-- Change Password Modal -->
+		<div id="changePasswordModal" class="modal hidden">
+			<div class="modal-content">
+				<span class="close-btn" id="closeModal">&times;</span>
+				<h2>Change Password</h2>
+				<form id="changePasswordForm">
+					<label for="currentPassword">Current Password</label>
+					<input type="password" id="currentPassword" required>
+			
+					<label for="newPassword">New Password</label>
+					<input type="password" id="newPassword" required>
+			
+					<label for="confirmPassword">Confirm New Password</label>
+					<input type="password" id="confirmPassword" required>
+			
+					<button type="submit" class="btn-primary">Update Password</button>
+				</form>
+			</div>
+		</div>
+
+		<!-- NOTIFICATIONS MODULE SECTION --> 
+		<div id="notificationsSection" class="main-section management-section" style="display: none;">
+			<div class="head-title">
+				<div class="left">
+					<h1>Notifications</h1>
+				</div>
+			</div>
+		
+			<table class="sk-table">
+				<thead>
+					<tr>
+						<th>Timestamp</th>
+						<th>Type</th>
+						<th>Message</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+				<tbody id="notificationsTableBody">
+					<tr>
+						<td>2 hours ago</td>
+						<td>Logbook</td>
+						<td>New logbook submitted by Juan Dela Cruz</td>
+						<td><button class="btn-delete">Delete</button></td>
+					</tr>
+					<tr>
+						<td>1 day ago</td>
+						<td>Post</td>
+						<td>New project announcement: Tree Planting</td>
+						<td><button class="btn-delete">Delete</button></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<script src="script.js"></script>
+	<script src="dd.js"></script>
+	<script src="logbook.js"></script>
+	<script src="message.js"></script>
+	<script src="request.js"></script>
+	<script src="sk_accounts.js"></script>
+	<script src="full_disclosure.js"></script>
+	<script src="annual_budget.js"></script>
+	<script src="deactivate.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

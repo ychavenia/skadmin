@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Admin Login</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="skadmin_login.css">
+  <style>
+  body {
+      margin: 0;
+      padding: 0;
+      background-color: white;
+      font-family: var(--lato, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif);
+  }
+  
+  .swal2-popup {
+      border-radius: 20px !important;
+      background: rgba(255, 255, 255, 0.85) !important;
+      backdrop-filter: blur(20px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+      color: var(--dark, #1e2a47) !important;
+      animation: slideFadeEnhanced 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+      box-shadow: 
+          0 8px 32px rgba(11, 61, 145, 0.15),
+          0 0 0 1px rgba(255, 255, 255, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+      border: 1px solid rgba(11, 61, 145, 0.1) !important;
+      max-width: 380px !important;
+      padding: 28px 30px 25px 30px !important;
+      position: relative !important;
+      overflow: hidden !important;
+  }
+  
+  /* Enhanced glassmorphism overlay */
+  .swal2-popup::after {
+      content: '' !important;
+      position: absolute !important;
+      inset: 0 !important;
+      background: linear-gradient(145deg, 
+          rgba(255, 255, 255, 0.1) 0%, 
+          rgba(255, 255, 255, 0.05) 50%, 
+          rgba(11, 61, 145, 0.02) 100%) !important;
+      border-radius: 20px !important;
+      pointer-events: none !important;
+      z-index: -1 !important;
+  }
+  
+  /* Enhanced top accent line with animated gradient */
+  .swal2-popup::before {
+      content: '' !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      height: 4px !important;
+      background: linear-gradient(135deg, 
+          #0B3D91 0%, 
+          #1565c0 25%, 
+          #1976d2 50%, 
+          #2196f3 75%, 
+          #0B3D91 100%) !important;
+      background-size: 200% 100% !important;
+      border-radius: 20px 20px 0 0 !important;
+      animation: gradientFlow 4s ease-in-out infinite !important;
+  }
+  
+  /* Gradient flow animation */
+  @keyframes gradientFlow {
+      0%, 100% {
+          background-position: 0% 0%;
+      }
+      50% {
+          background-position: 100% 0%;
+      }
+  }
+  
+  /* Enhanced slide fade animation */
+  @keyframes slideFadeEnhanced {
+      0% {
+          transform: translateY(-20px) scale(0.95);
+          opacity: 0;
+          filter: blur(4px);
+      }
+      50% {
+          opacity: 0.8;
+          filter: blur(1px);
+      }
+      100% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+          filter: blur(0);
+      }
+  }
+  
+  /* Compact title styling */
+  .swal2-title {
+      font-family: var(--poppins, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif) !important;
+      font-weight: 700 !important;
+      color: var(--dark, #1e2a47) !important;
+      font-size: 20px !important;
+      margin: 0 0 20px 0 !important;
+      text-align: center !important;
+      letter-spacing: -0.3px !important;
+      line-height: 1.2 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 10px !important;
+  }
+  
+  /* Refined login logo */
+  .login-logo {
+      width: 65px !important;
+      height: 65px !important;
+      object-fit: contain !important;
+      border-radius: 16px !important;
+      box-shadow: 
+          0 4px 16px rgba(11, 61, 145, 0.15),
+          0 0 0 2px rgba(11, 61, 145, 0.08) !important;
+      border: 1px solid rgba(11, 61, 145, 0.12) !important;
+      background: rgba(255, 255, 255, 0.7) !important;
+      backdrop-filter: blur(10px) !important;
+      padding: 10px !important;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      margin-bottom: 0 !important;
+  }
+  
+  .login-logo:hover {
+      transform: translateY(-1px) scale(1.02) !important;
+      box-shadow: 
+          0 6px 20px rgba(11, 61, 145, 0.2),
+          0 0 0 2px rgba(11, 61, 145, 0.12) !important;
+  }
+  
+  /* Compact content container */
+  .swal2-html-container {
+      font-family: var(--lato, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif) !important;
+      color: rgba(30, 42, 71, 0.8) !important;
+      text-align: center !important;
+      margin: 0 0 16px 0 !important;
+      padding: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+  }
+  
+  /* Smaller refined glassmorphism inputs */
+  #swal-username,
+  #swal-password {
+      width: 100% !important;
+      padding: 10px 14px !important;
+      margin: 0 !important;
+      border: 1px solid rgba(11, 61, 145, 0.15) !important;
+      border-radius: 12px !important;
+      font-size: 14px !important;
+      font-family: var(--lato, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif) !important;
+      font-weight: 500 !important;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      box-sizing: border-box !important;
+      color: var(--dark, #1e2a47) !important;
+      background: rgba(255, 255, 255, 0.6) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      box-shadow: 
+          0 2px 8px rgba(11, 61, 145, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+      display: block !important;
+  }
+  
+  /* Hide the default SweetAlert2 input */
+  #swal2-input {
+      display: none !important;
+  }
+  
+  #swal-username:focus,
+  #swal-password:focus {
+      border-color: #0B3D91 !important;
+      outline: none !important;
+      background: rgba(255, 255, 255, 0.8) !important;
+      backdrop-filter: blur(16px) !important;
+      box-shadow: 
+          0 0 0 3px rgba(11, 61, 145, 0.12), 
+          0 4px 16px rgba(11, 61, 145, 0.15),
+          inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+      transform: translateY(-1px) scale(1.01) !important;
+  }
+  
+  #swal-username:hover,
+  #swal-password:hover {
+      border-color: rgba(11, 61, 145, 0.25) !important;
+      background: rgba(255, 255, 255, 0.7) !important;
+      box-shadow: 
+          0 3px 12px rgba(11, 61, 145, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  }
+  
+  #swal-username::placeholder,
+  #swal-password::placeholder {
+      color: rgba(30, 42, 71, 0.5) !important;
+      font-weight: 400 !important;
+  }
+  
+  /* Enhanced glassmorphism button */
+  .swal2-confirm {
+      background: linear-gradient(135deg, 
+          rgba(11, 61, 145, 0.9) 0%, 
+          rgba(21, 101, 192, 0.9) 100%) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      color: white !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      border-radius: 14px !important;
+      font-family: var(--poppins, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif) !important;
+      font-weight: 600 !important;
+      padding: 12px 28px !important;
+      font-size: 15px !important;
+      box-shadow: 
+          0 4px 20px rgba(11, 61, 145, 0.25),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      min-width: 100px !important;
+      letter-spacing: 0.3px !important;
+      margin: 12px 0 0 0 !important;
+      cursor: pointer !important;
+      width: 100% !important;
+      position: relative !important;
+      overflow: hidden !important;
+  }
+  
+  /* Shimmer effect */
+  .swal2-confirm::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, 
+          transparent, 
+          rgba(255,255,255,0.2), 
+          transparent);
+      transition: left 0.6s ease;
+  }
+  
+  .swal2-confirm:hover::before {
+      left: 100%;
+  }
+  
+  .swal2-confirm:hover {
+      background: linear-gradient(135deg, 
+          rgba(21, 101, 192, 0.95) 0%, 
+          rgba(25, 118, 210, 0.95) 100%) !important;
+      transform: translateY(-1px) scale(1.02) !important;
+      box-shadow: 
+          0 6px 24px rgba(11, 61, 145, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  .swal2-confirm:active {
+      transform: translateY(0) scale(1) !important;
+      box-shadow: 
+          0 2px 12px rgba(11, 61, 145, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  }
+  
+  /* Compact link styling */
+  .forgot-password, .sign-up {
+      color: #0B3D91 !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+      text-decoration: none !important;
+      font-family: var(--poppins, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif) !important;
+      transition: all 0.3s ease !important;
+      letter-spacing: 0.2px !important;
+      padding: 3px 6px !important;
+      border-radius: 6px !important;
+      display: inline-block !important;
+      margin-top: 6px !important;
+  }
+  
+  .forgot-password {
+      align-self: flex-end !important;
+      margin-top: -3px !important;
+  }
+  
+  .sign-up {
+      color: rgba(30, 42, 71, 0.7) !important;
+      font-weight: 500 !important;
+      margin-top: 10px !important;
+      align-self: center !important;
+  }
+  
+  .forgot-password:hover,
+  .sign-up:hover {
+      background: rgba(11, 61, 145, 0.08) !important;
+      backdrop-filter: blur(8px) !important;
+      text-decoration: underline !important;
+  }
+  
+  .forgot-password:hover {
+      color: #1565c0 !important;
+  }
+  
+  .sign-up:hover {
+      color: #0B3D91 !important;
+  }
+  
+  /* Compact actions container */
+  .swal2-actions {
+      display: flex !important;
+      justify-content: center !important;
+      margin: 16px 0 0 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+  }
+  
+  /* Hide unwanted elements */
+  .swal2-close,
+  .swal2-progress-steps,
+  .swal2-icon,
+  .swal2-image,
+  .swal2-validation-message,
+  .swal2-deny,
+  .swal2-cancel,
+  .swal2-footer,
+  .swal2-timer-progress-bar-container,
+  #swal2-input,
+  .swal2-file,
+  .swal2-range,
+  #swal2-select,
+  .swal2-radio,
+  .swal2-checkbox,
+  #swal2-textarea {
+      display: none !important;
+  }
+  
+  /* Enhanced glassmorphism container */
+  .swal2-container {
+      backdrop-filter: blur(12px) saturate(120%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(120%) !important;
+      background: rgba(11, 61, 145, 0.08) !important;
+  }
+  
+  /* Loading spinner styling */
+  .swal2-loader {
+      border-color: #0B3D91 transparent #0B3D91 transparent !important;
+      width: 18px !important;
+      height: 18px !important;
+  }
+  
+  /* Subtle popup hover effect */
+  .swal2-popup:hover {
+      transform: translateY(-1px) !important;
+      box-shadow: 
+          0 12px 40px rgba(11, 61, 145, 0.18),
+          0 0 0 1px rgba(255, 255, 255, 0.25),
+          inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  }
+  
+  /* Responsive design - mobile optimization */
+  @media screen and (max-width: 480px) {
+      .swal2-popup {
+          margin: 16px !important;
+          padding: 22px 24px 20px 24px !important;
+          max-width: 90% !important;
+      }
+      
+      .swal2-popup::before {
+          height: 3px !important;
+      }
+      
+      .swal2-title {
+          font-size: 18px !important;
+          margin: 0 0 16px 0 !important;
+          gap: 8px !important;
+      }
+      
+      .login-logo {
+          width: 55px !important;
+          height: 55px !important;
+          padding: 8px !important;
+      }
+      
+      .swal2-html-container {
+          gap: 8px !important;
+          margin: 0 0 12px 0 !important;
+      }
+      
+      #swal-username,
+      #swal-password {
+          padding: 8px 12px !important;
+          font-size: 13px !important;
+      }
+      
+      .swal2-confirm {
+          padding: 10px 20px !important;
+          font-size: 14px !important;
+      }
+      
+      .forgot-password,
+      .sign-up {
+          font-size: 12px !important;
+      }
+      
+      .swal2-actions {
+          margin: 12px 0 0 0 !important;
+      }
+  }
+  
+  /* Enhanced focus states for accessibility */
+  .forgot-password:focus,
+  .sign-up:focus {
+      outline: 2px solid rgba(11, 61, 145, 0.6) !important;
+      outline-offset: 2px !important;
+      border-radius: 6px !important;
+      background: rgba(11, 61, 145, 0.1) !important;
+      backdrop-filter: blur(8px) !important;
+  }
+  
+  /* Smooth transitions for all interactive elements */
+  * {
+      transition: backdrop-filter 0.3s ease, 
+                  background 0.3s ease, 
+                  transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  </style>
+</head>
+<body>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function showLogin() {
+    Swal.fire({
+      title: '<img src="admin.png" class="login-logo"><div>Super Admin Login</div>',
+      html: `
+        <input id="swal-username" class="swal2-input" placeholder="Username">
+        <input id="swal-password" type="password" class="swal2-input" placeholder="Password">
+        <span class="forgot-password" id="forgotPasswordLink">Forgot Password?</span>
+        <span class="sign-up" id="signUpLink">Sign Up</span>
+      `,
+      focusConfirm: false,
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+      showCancelButton: false,
+      confirmButtonText: 'Login',
+      didOpen: () => {
+        document.getElementById('forgotPasswordLink').addEventListener('click', function () {
+          Swal.fire({
+            icon: 'info',
+            title: 'Forgot Password?',
+            text: 'Please contact the system administrator.',
+            background: '#0B3D91',
+            color: 'white',
+            confirmButtonText: 'OK'
+          });
+        });
+
+        document.getElementById('signUpLink').addEventListener('click', function () {
+          showSignUp();
+        });
+      },
+      preConfirm: () => {
+  const username = document.getElementById('swal-username').value.trim();
+  const password = document.getElementById('swal-password').value.trim();
+
+  if (!username || !password) {
+    Swal.showValidationMessage('⚠️ Please enter both username and password.');
+    return false;
+  }
+
+  const formData = new FormData();
+  formData.append('email', username);
+  formData.append('password', password);
+
+  Swal.showLoading();
+
+  return fetch('login_admin.php', {
+    method: 'POST',
+    body: formData
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.status !== 'success') {
+      throw new Error(data.message);
+    }
+    return data;
+  })
+  .catch(error => {
+    Swal.hideLoading();
+    Swal.showValidationMessage('❌ ' + error.message);
+  });
+}
+
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire({
+          icon: 'success',
+          title: '✅ Login Successful!',
+          text: 'Redirecting to dashboard...',
+          timer: 1500,
+          showConfirmButton: false
+        }).then(() => {
+          window.location.href = "/website/skadmin/dashboard.html";
+        });
+      }
+    });
+  }
+
+  function showSignUp() {
+    Swal.close();
+
+    Swal.fire({
+      title: '📝 Super Admin Sign Up',
+      html: `
+        <input id="signup-name" class="swal2-input" placeholder="Full Name">
+        <input id="signup-email" class="swal2-input" placeholder="Email">
+        <input id="signup-password" type="password" class="swal2-input" placeholder="Password">
+        <input id="signup-profile" type="file" accept="image/*" class="swal2-file">
+      `,
+      showCancelButton: true,
+      preConfirm: () => {
+  const fullName = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const password = document.getElementById('signup-password').value.trim();
+  const profile = document.getElementById('signup-profile').files[0];
+
+  if (!fullName || !email || !password) {
+    Swal.showValidationMessage('⚠️ All fields except profile picture are required!');
+    return false;
+  }
+
+  const formData = new FormData();
+  formData.append('full_name', fullName);
+  formData.append('email', email);
+  formData.append('password', password);
+  if (profile) formData.append('profile_picture', profile);
+
+  Swal.showLoading();
+
+  return fetch('save_admin.php', {
+    method: 'POST',
+    body: formData
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.status !== 'success') {
+      throw new Error(data.message);
+    }
+    return data;
+  })
+  .catch(error => {
+    Swal.hideLoading();
+    Swal.showValidationMessage('❌ ' + error.message);
+  });
+
+      }
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire({
+          icon: 'success',
+          title: '✅ Registration Successful!',
+          text: 'You can now login as Super Admin.',
+          confirmButtonText: 'OK'
+        }).then(() => {
+          showLogin();
+        });
+      }
+    });
+  }
+  // Start with login modal on page load
+  showLogin();
+});
+</script>
+</body>
+</html>

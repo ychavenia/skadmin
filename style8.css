@@ -1,0 +1,685 @@
+/* Profile Settings Section */
+#profileSettingsSection {
+    background: linear-gradient(135deg, #f8fafc 0%, #e3f2fd 100%);
+    padding: 35px 40px;
+    margin: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    max-width: 1400px;
+    font-family: var(--lato);
+    box-sizing: border-box;
+    position: relative;
+    border: 1px solid rgba(33, 150, 243, 0.15);
+    backdrop-filter: blur(10px);
+    overflow: hidden; /* Ensures ::before element respects border-radius */
+    transition: all 0.3s ease; /* Smooth hover effects */
+}
+
+/* Hover effect for the container */
+#profileSettingsSection:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+}
+
+/* Top accent line */
+#profileSettingsSection::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Simplified positioning */
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue), #4fc3f7, #03a9f4, var(--blue));
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+    z-index: 1; /* Ensures accent line appears above other elements */
+}
+
+/* Header styling */
+#profileSettingsSection .head-title {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 35px;
+    font-family: var(--poppins);
+}
+
+#profileSettingsSection .head-title .left h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark);
+    position: relative;
+    padding-left: 20px;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+}
+
+#profileSettingsSection .head-title .left h1::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 24px;
+    background: linear-gradient(135deg, var(--blue), #4fc3f7);
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(33, 150, 243, 0.3);
+}
+
+#profileSettingsSection .head-title .left p {
+    color: rgba(30, 42, 71, 0.65);
+    font-size: 15px;
+    margin: 0;
+    padding-left: 20px;
+    font-weight: 500;
+}
+
+/* Profile Info Section */
+#profileSettingsSection .profile-info {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(33, 150, 243, 0.12);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    backdrop-filter: blur(5px);
+}
+
+#profileSettingsSection .profile-info h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 0 0 25px 0;
+    font-family: var(--poppins);
+    border-bottom: 2px solid rgba(33, 150, 243, 0.15);
+    padding-bottom: 12px;
+}
+
+/* Profile Picture Container */
+#profileSettingsSection .profile-picture-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    border: 1px solid rgba(33, 150, 243, 0.12);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+#profileSettingsSection .profile-picture-container img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--blue);
+    box-shadow: 0 8px 20px rgba(33, 150, 243, 0.3);
+    transition: all 0.3s ease;
+}
+
+#profileSettingsSection .profile-picture-container img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(33, 150, 243, 0.4);
+}
+
+/* Profile Details */
+#profileSettingsSection .profile-details p {
+    margin: 16px 0;
+    font-size: 15px;
+    color: var(--dark);
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+#profileSettingsSection .profile-details strong {
+    color: var(--blue);
+    font-weight: 600;
+    display: inline-block;
+    min-width: 130px;
+}
+
+/* Additional Info Sections */
+#profileSettingsSection .additional-info {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(33, 150, 243, 0.12);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    backdrop-filter: blur(5px);
+}
+
+#profileSettingsSection .additional-info h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 0 0 20px 0;
+    font-family: var(--poppins);
+    border-bottom: 2px solid rgba(33, 150, 243, 0.15);
+    padding-bottom: 10px;
+}
+
+#profileSettingsSection .additional-info p {
+    margin: 14px 0;
+    font-size: 15px;
+    color: var(--dark);
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+#profileSettingsSection .additional-info strong {
+    color: var(--blue);
+    font-weight: 600;
+    display: inline-block;
+    min-width: 130px;
+}
+
+#profileSettingsSection .additional-info ul {
+    margin: 14px 0;
+    padding-left: 25px;
+    list-style-type: none;
+}
+
+#profileSettingsSection .additional-info ul li {
+    margin: 10px 0;
+    color: var(--dark);
+    font-size: 15px;
+    position: relative;
+    padding-left: 18px;
+}
+
+#profileSettingsSection .additional-info ul li::before {
+    content: '•';
+    color: var(--blue);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    font-size: 16px;
+}
+
+/* Change Password Section */
+#profileSettingsSection .change-password {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(33, 150, 243, 0.12);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    backdrop-filter: blur(5px);
+}
+
+#profileSettingsSection .change-password h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 0 0 20px 0;
+    font-family: var(--poppins);
+    border-bottom: 2px solid rgba(33, 150, 243, 0.15);
+    padding-bottom: 10px;
+}
+
+/* Form Styling */
+#profileSettingsSection form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+#profileSettingsSection form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 0;
+}
+
+/* Form Grid Layout */
+#profileSettingsSection .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+/* Two column layout for larger screens */
+@media screen and (min-width: 768px) {
+    #profileSettingsSection .form-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        column-gap: 25px;
+    }
+    
+    /* Full width fields */
+    #profileSettingsSection .form-grid .full-width {
+        grid-column: 1 / -1;
+    }
+}
+
+#profileSettingsSection form label {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 14px;
+    margin-bottom: 6px;
+    font-family: var(--poppins);
+}
+
+#profileSettingsSection form input,
+#profileSettingsSection form textarea {
+    padding: 12px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--lato);
+    font-weight: 400;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    color: var(--dark);
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(30, 42, 71, 0.08);
+    margin-bottom: 0;
+    width: 100%;
+}
+
+#profileSettingsSection form input:focus,
+#profileSettingsSection form textarea:focus {
+    border-color: var(--blue);
+    outline: none;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.12), 0 6px 12px rgba(33, 150, 243, 0.15);
+    transform: translateY(-1px);
+}
+
+#profileSettingsSection form input:hover,
+#profileSettingsSection form textarea:hover {
+    border-color: #94a3b8;
+    box-shadow: 0 4px 8px rgba(30, 42, 71, 0.12);
+}
+
+#profileSettingsSection form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Button Styling */
+#profileSettingsSection button {
+    padding: 8px 16px;
+    margin: 2px 4px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--light);
+    cursor: pointer;
+    font-family: var(--poppins);
+    transition: all 0.3s ease;
+    min-width: 70px;
+    letter-spacing: 0.2px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+}
+
+#profileSettingsSection button:last-child {
+    margin-right: 0;
+}
+
+/* Primary Button (Save/Update) */
+#profileSettingsSection button.btn-primary {
+    background: linear-gradient(135deg, var(--blue), #1976d2);
+    box-shadow: 0 3px 8px rgba(33, 150, 243, 0.3);
+}
+
+#profileSettingsSection button.btn-primary:hover {
+    background: linear-gradient(135deg, #1976d2, #1565c0);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+}
+
+/* Secondary Button (Cancel) */
+#profileSettingsSection button.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+    box-shadow: 0 3px 8px rgba(108, 117, 125, 0.3);
+}
+
+#profileSettingsSection button.btn-secondary:hover {
+    background: linear-gradient(135deg, #5a6268, #495057);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4);
+}
+
+/* Edit Button */
+#profileSettingsSection button.btn-edit {
+    background: linear-gradient(135deg, #28a745, #20aa3f);
+    box-shadow: 0 3px 8px rgba(40, 167, 69, 0.3);
+}
+
+#profileSettingsSection button.btn-edit:hover {
+    background: linear-gradient(135deg, #20aa3f, #1e7e34);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+/* Form button container */
+#profileSettingsSection form .button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid rgba(33, 150, 243, 0.1);
+}
+
+/* Modal Styling */
+#changePasswordModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(30, 42, 71, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease;
+}
+
+#changePasswordModal.hidden {
+    display: none;
+}
+
+#changePasswordModal .modal-content {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    max-width: 380px;
+    width: 85%;
+    position: relative;
+    border: 1px solid rgba(33, 150, 243, 0.15);
+    animation: slideUp 0.3s ease;
+    overflow: hidden; /* Ensures ::before element respects border-radius */
+}
+
+#changePasswordModal .modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Simplified positioning */
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), #4fc3f7, #03a9f4, var(--blue));
+    box-shadow: 0 2px 6px rgba(33, 150, 243, 0.3);
+    z-index: 1; /* Ensures accent line appears above other elements */
+}
+
+#changePasswordModal .close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    z-index: 2; /* Above the accent line */
+}
+
+#changePasswordModal .close-btn:hover {
+    color: var(--blue);
+    background: rgba(33, 150, 243, 0.1);
+    transform: scale(1.1);
+}
+
+#changePasswordModal h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 0 0 20px 0;
+    font-family: var(--poppins);
+    text-align: center;
+}
+
+/* Modal form spacing */
+#changePasswordModal form {
+    gap: 16px;
+}
+
+#changePasswordModal form .form-group {
+    margin-bottom: 12px;
+}
+
+#changePasswordModal form label {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 13px;
+    margin-bottom: 4px;
+    font-family: var(--poppins);
+    display: block;
+}
+
+#changePasswordModal form input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 0;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    font-family: var(--lato);
+}
+
+#changePasswordModal form input:focus {
+    border-color: var(--blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.12);
+}
+
+/* Modal buttons */
+#changePasswordModal button {
+    padding: 8px 16px;
+    margin: 2px 4px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--light);
+    cursor: pointer;
+    font-family: var(--poppins);
+    transition: all 0.3s ease;
+    min-width: 70px;
+    letter-spacing: 0.2px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    text-transform: uppercase;
+    height: 32px;
+}
+
+#changePasswordModal button.btn-primary {
+    background: linear-gradient(135deg, var(--blue), #1976d2);
+    box-shadow: 0 3px 8px rgba(33, 150, 243, 0.3);
+}
+
+#changePasswordModal button.btn-primary:hover {
+    background: linear-gradient(135deg, #1976d2, #1565c0);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+}
+
+#changePasswordModal button.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+    box-shadow: 0 3px 8px rgba(108, 117, 125, 0.3);
+}
+
+#changePasswordModal button.btn-secondary:hover {
+    background: linear-gradient(135deg, #5a6268, #495057);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4);
+}
+
+#changePasswordModal .button-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    #profileSettingsSection {
+        margin: 25px 18px;
+        padding: 30px 25px;
+    }
+
+    #profileSettingsSection .head-title .left h1 {
+        font-size: 24px;
+    }
+
+    #profileSettingsSection .profile-info,
+    #profileSettingsSection .additional-info,
+    #profileSettingsSection .change-password {
+        padding: 25px;
+    }
+
+    #profileSettingsSection .profile-picture-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+        padding: 25px;
+    }
+
+    #profileSettingsSection .profile-picture-container img {
+        width: 100px;
+        height: 100px;
+    }
+
+    #profileSettingsSection .profile-info h2,
+    #profileSettingsSection .additional-info h2 {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    #profileSettingsSection form .button-group {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+        margin-top: 20px;
+    }
+    
+    #profileSettingsSection .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    #profileSettingsSection button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    #profileSettingsSection form {
+        gap: 20px;
+    }
+
+    #changePasswordModal .modal-content {
+        margin: 20px;
+        padding: 24px;
+        max-width: 320px;
+    }
+
+    #changePasswordModal .button-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #changePasswordModal button {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #profileSettingsSection {
+        margin: 20px 12px;
+        padding: 25px 18px;
+    }
+
+    #profileSettingsSection .head-title .left h1 {
+        font-size: 20px;
+    }
+
+    #profileSettingsSection .head-title .left p {
+        font-size: 14px;
+    }
+
+    #profileSettingsSection .profile-info,
+    #profileSettingsSection .additional-info,
+    #profileSettingsSection .change-password {
+        padding: 20px;
+    }
+
+    #profileSettingsSection .profile-picture-container {
+        padding: 20px;
+    }
+
+    #profileSettingsSection .profile-picture-container img {
+        width: 80px;
+        height: 80px;
+    }
+
+    #profileSettingsSection form input,
+    #profileSettingsSection form textarea {
+        padding: 11px 13px;
+        font-size: 14px;
+    }
+
+    #profileSettingsSection form {
+        gap: 16px;
+    }
+    
+    #profileSettingsSection .form-grid {
+        gap: 14px;
+    }
+
+    #changePasswordModal .modal-content {
+        padding: 20px;
+        margin: 15px;
+    }
+
+    #changePasswordModal h2 {
+        font-size: 16px;
+    }
+}

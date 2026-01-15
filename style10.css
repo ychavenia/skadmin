@@ -1,0 +1,702 @@
+/* APPROVE LOGBOOKS SECTION */
+#approveLogbooksSection {
+    background: linear-gradient(135deg, #f8fafc 0%, #e3f2fd 100%);
+    padding: 35px 40px; /* Matched Profile Settings padding */
+    margin: 30px 25px; /* Matched Profile Settings margin */
+    border-radius: 16px; /* Matched Profile Settings border-radius */
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12); /* Matched Profile Settings box-shadow */
+    max-width: 1400px;
+    font-family: var(--lato);
+    box-sizing: border-box;
+    position: relative;
+    border: 1px solid rgba(33, 150, 243, 0.15); /* Matched Profile Settings border */
+    backdrop-filter: blur(10px); /* Matched Profile Settings backdrop-filter */
+    overflow: hidden; /* Ensures ::before element respects border-radius */
+    transition: all 0.3s ease; /* Smooth hover effects */
+}
+
+/* Hover effect for the approve logbooks container */
+#approveLogbooksSection:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+}
+
+/* Top accent line */
+#approveLogbooksSection::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Simplified positioning */
+    height: 4px; /* Matched Profile Settings height */
+    background: linear-gradient(90deg, var(--blue), #4fc3f7, #03a9f4, var(--blue)); /* Matched Profile Settings gradient */
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3); /* Matched Profile Settings box-shadow */
+    z-index: 1; /* Ensures accent line appears above other elements */
+}
+
+/* Header styling */
+#approveLogbooksSection .head-title {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 35px; /* Matched Profile Settings margin-bottom */
+    font-family: var(--poppins);
+}
+
+#approveLogbooksSection .head-title h1 {
+    font-size: 28px; /* Matched Profile Settings h1 font-size */
+    font-weight: 700;
+    color: var(--dark);
+    position: relative;
+    padding-left: 20px; /* Matched Profile Settings h1 padding-left */
+    margin: 0 0 8px 0; /* Matched Profile Settings h1 margin */
+    letter-spacing: -0.5px; /* Matched Profile Settings h1 letter-spacing */
+}
+
+#approveLogbooksSection .head-title h1::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px; /* Matched Profile Settings h1::before width */
+    height: 24px; /* Matched Profile Settings h1::before height */
+    background: linear-gradient(135deg, var(--blue), #4fc3f7); /* Matched Profile Settings h1::before background */
+    border-radius: 3px; /* Matched Profile Settings h1::before border-radius */
+    box-shadow: 0 2px 6px rgba(33, 150, 243, 0.3); /* Matched Profile Settings h1::before box-shadow */
+}
+
+#approveLogbooksSection .head-title p {
+    font-size: 14px;
+    color: var(--dark-grey);
+    margin: 0;
+    padding-left: 20px;
+    font-family: var(--lato);
+}
+
+
+/* Filter/Search Input */
+#approveLogbooksSection input[type="text"]#searchLogbooks {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 5px 0 20px 0; /* Added margin-bottom */
+    border: 2px solid #1E2A47;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--lato);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    color: var(--dark);
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(30, 42, 71, 0.1);
+}
+
+#approveLogbooksSection input[type="text"]#searchLogbooks:focus {
+    border-color: var(--blue);
+    outline: none;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1), 0 4px 8px rgba(33, 150, 243, 0.1);
+}
+
+#approveLogbooksSection input[type="text"]#searchLogbooks:hover {
+    border-color: #4a5568;
+    box-shadow: 0 3px 6px rgba(30, 42, 71, 0.15);
+}
+
+
+/* Logbook Table */
+.logbook-table-container {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid rgba(33, 150, 243, 0.1);
+    overflow-x: auto; /* For horizontal scrolling on small screens */
+}
+
+#logbookTable {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    min-width: 700px; /* Ensures table doesn't shrink too much on smaller screens */
+}
+
+#logbookTable th {
+    background: var(--blue);
+    color: white;
+    padding: 15px 12px;
+    text-align: left;
+    font-family: var(--poppins);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#logbookTable td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    font-family: var(--lato);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+#logbookTable tr:hover {
+    background: #f8fafc;
+}
+
+/* Status Spans */
+.status-pending {
+    background-color: #fff3e0; /* Light orange */
+    color: #ff9800; /* Orange */
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 12px;
+    display: inline-block; /* Ensure padding applies correctly */
+}
+
+.status-approved {
+    background-color: #e8f5e9; /* Light green */
+    color: #4caf50; /* Green */
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 12px;
+    display: inline-block;
+}
+
+.status-rejected {
+    background-color: #ffebee; /* Light red */
+    color: #f44336; /* Red */
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 12px;
+    display: inline-block;
+}
+
+/* Action Buttons */
+#logbookTable td:last-child { /* Target the last column which contains the buttons */
+    display: flex; /* Make the cell a flex container */
+    gap: 8px; /* Add a consistent gap between buttons */
+    align-items: center; /* Vertically align the buttons */
+    flex-wrap: wrap; /* Allow buttons to wrap on smaller screens if needed */
+}
+
+#logbookTable .btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    /* Removed margin-right: 5px; because gap will handle spacing */
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#logbookTable .btn-success {
+    background: #4CAF50; /* Green */
+    color: white;
+}
+
+#logbookTable .btn-success:hover {
+    background: #43A047; /* Darker green */
+}
+
+#logbookTable .btn-danger {
+    background: #F44336; /* Red */
+    color: white;
+}
+
+#logbookTable .btn-danger:hover {
+    background: #E53935; /* Darker red */
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    #approveLogbooksSection {
+        margin: 25px 18px; /* Matched Profile Settings margin */
+        padding: 30px 25px; /* Matched Profile Settings padding */
+    }
+
+    #approveLogbooksSection .head-title h1 {
+        font-size: 24px; /* Matched Profile Settings h1 font-size */
+    }
+
+    #approveLogbooksSection .head-title p {
+        font-size: 13px;
+        padding-left: 15px;
+    }
+
+    #approveLogbooksSection input[type="text"]#searchLogbooks {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .logbook-table-container {
+        padding: 15px;
+    }
+
+    #logbookTable th,
+    #logbookTable td {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    #logbookTable td:last-child { /* Adjust gap for smaller screens */
+        gap: 6px;
+    }
+
+    #logbookTable .btn {
+        padding: 5px 10px;
+        font-size: 10px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #approveLogbooksSection {
+        margin: 20px 12px; /* Matched Profile Settings margin */
+        padding: 25px 18px; /* Matched Profile Settings padding */
+    }
+
+    #approveLogbooksSection .head-title h1 {
+        font-size: 20px; /* Matched Profile Settings h1 font-size */
+    }
+
+    #approveLogbooksSection .head-title p {
+        font-size: 12px;
+        padding-left: 10px;
+    }
+
+    #approveLogbooksSection input[type="text"]#searchLogbooks {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .logbook-table-container {
+        padding: 10px;
+    }
+
+    /* Table will naturally scroll due to min-width on #logbookTable and overflow-x on container */
+    #logbookTable th,
+    #logbookTable td {
+        font-size: 11px;
+    }
+
+    #logbookTable td:last-child { /* Adjust gap for very small screens */
+        gap: 4px;
+    }
+
+    #logbookTable .btn {
+        padding: 4px 8px;
+        font-size: 9px;
+        /* margin-right: 3px; was here, removed as gap is handling it */
+    }
+}
+
+#approveLogbooksSection {
+    background: linear-gradient(135deg, #f8fafc 0%, #e3f2fd 100%);
+    padding: 35px 40px;
+    margin: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    max-width: 1400px;
+    font-family: var(--lato);
+    box-sizing: border-box;
+    position: relative;
+    border: 1px solid rgba(33, 150, 243, 0.15);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+#approveLogbooksSection:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+}
+
+#approveLogbooksSection::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue), #4fc3f7, #03a9f4, var(--blue));
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+    z-index: 1;
+}
+
+#approveLogbooksSection .head-title {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 35px;
+    font-family: var(--poppins);
+}
+
+#approveLogbooksSection .head-title h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark);
+    position: relative;
+    padding-left: 20px;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+}
+
+#approveLogbooksSection .head-title h1::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 24px;
+    background: linear-gradient(135deg, var(--blue), #4fc3f7);
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(33, 150, 243, 0.3);
+}
+
+#approveLogbooksSection .head-title p {
+    font-size: 14px;
+    color: var(--dark-grey);
+    margin: 0;
+    padding-left: 20px;
+    font-family: var(--lato);
+}
+
+#approveLogbooksSection input[type="text"]#searchLogbooks {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 5px 0 20px 0;
+    border: 2px solid #1E2A47;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--lato);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    color: var(--dark);
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(30, 42, 71, 0.1);
+}
+
+#approveLogbooksSection input[type="text"]#searchLogbooks:focus {
+    border-color: var(--blue);
+    outline: none;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1), 0 4px 8px rgba(33, 150, 243, 0.1);
+}
+
+#approveLogbooksSection input[type="text"]#searchLogbooks:hover {
+    border-color: #4a5568;
+    box-shadow: 0 3px 6px rgba(30, 42, 71, 0.15);
+}
+
+.logbook-table-container {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid rgba(33, 150, 243, 0.1);
+    overflow-x: auto;
+}
+
+#logbookTable {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    min-width: 700px;
+}
+
+#logbookTable th {
+    background: var(--blue);
+    color: white;
+    padding: 15px 12px;
+    text-align: left;
+    font-family: var(--poppins);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#logbookTable td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    font-family: var(--lato);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+#logbookTable tr:hover {
+    background: #f8fafc;
+}
+
+.status-pending {
+    background-color: #fff3e0;
+    color: #ff9800;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 12px;
+    display: inline-block;
+}
+
+.status-approved {
+    background-color: #e8f5e9;
+    color: #4caf50;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 12px;
+    display: inline-block;
+}
+
+.status-rejected {
+    background-color: #ffebee;
+    color: #f44336;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 12px;
+    display: inline-block;
+}
+
+#logbookTable td:last-child {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#logbookTable .btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#logbookTable .btn-success {
+    background: #4CAF50;
+    color: white;
+}
+
+#logbookTable .btn-success:hover {
+    background: #43A047;
+}
+
+#logbookTable .btn-danger {
+    background: #F44336;
+    color: white;
+}
+
+#logbookTable .btn-danger:hover {
+    background: #E53935;
+}
+
+#logbookTable .btn-view {
+    padding: 8px 16px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--poppins);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(33, 150, 243, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#logbookTable .btn-view:hover {
+    background: #1976d2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(33, 150, 243, 0.3);
+}
+
+#logbookTable .btn-approve {
+    padding: 8px 16px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--poppins);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(76, 175, 80, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#logbookTable .btn-approve:hover {
+    background: #43A047;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+}
+
+#logbookTable .btn-reject {
+    padding: 8px 16px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--poppins);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(220, 53, 69, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#logbookTable .btn-reject:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+}
+
+#logbookTable a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#logbookTable a:hover {
+    color: #1976d2;
+    text-decoration: underline;
+}
+
+#logbookTable a::before {
+    content: '📎';
+    font-size: 14px;
+}
+
+@media screen and (max-width: 768px) {
+    #approveLogbooksSection {
+        margin: 25px 18px;
+        padding: 30px 25px;
+    }
+
+    #approveLogbooksSection .head-title h1 {
+        font-size: 24px;
+    }
+
+    #approveLogbooksSection .head-title p {
+        font-size: 13px;
+        padding-left: 15px;
+    }
+
+    #approveLogbooksSection input[type="text"]#searchLogbooks {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .logbook-table-container {
+        padding: 15px;
+    }
+
+    #logbookTable th,
+    #logbookTable td {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    #logbookTable td:last-child {
+        gap: 6px;
+    }
+
+    #logbookTable .btn {
+        padding: 5px 10px;
+        font-size: 10px;
+    }
+
+    #logbookTable .btn-view,
+    #logbookTable .btn-approve,
+    #logbookTable .btn-reject {
+        padding: 7px 14px;
+        font-size: 11px;
+        min-width: 80px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #approveLogbooksSection {
+        margin: 20px 12px;
+        padding: 25px 18px;
+    }
+
+    #approveLogbooksSection .head-title h1 {
+        font-size: 20px;
+    }
+
+    #approveLogbooksSection .head-title p {
+        font-size: 12px;
+        padding-left: 10px;
+    }
+
+    #approveLogbooksSection input[type="text"]#searchLogbooks {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .logbook-table-container {
+        padding: 10px;
+    }
+
+    #logbookTable th,
+    #logbookTable td {
+        font-size: 11px;
+    }
+
+    #logbookTable td:last-child {
+        gap: 4px;
+    }
+
+    #logbookTable .btn {
+        padding: 4px 8px;
+        font-size: 9px;
+    }
+
+    #logbookTable .btn-view,
+    #logbookTable .btn-approve,
+    #logbookTable .btn-reject {
+        padding: 6px 12px;
+        font-size: 10px;
+        min-width: 75px;
+    }
+}

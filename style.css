@@ -1,0 +1,1203 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+/* CSS VARIABLES */
+:root {
+	--poppins: 'Poppins', sans-serif;
+	--lato: 'Lato', sans-serif;
+	--light: #F9F9F9;
+	--blue: #1E2A47;
+	--light-blue: #CFE8FF;
+	--grey: #eee;
+	--dark-grey: #AAAAAA;
+	--dark: #342E37;
+	--red: #DB504A;
+	--yellow: #FFCE26;
+	--light-yellow: #FFF2C6;
+	--orange: #FD7238;
+	--light-orange: #FFE0D3;
+	
+	/* Color Variables */
+	--primary-gradient: linear-gradient(135deg, var(--blue) 0%, #3B4A6B 100%);
+	--accent-gradient: linear-gradient(135deg, var(--orange) 0%, #FF8C42 100%);
+	--glass-bg: rgba(255, 255, 255, 0.25);
+	--glass-border: rgba(255, 255, 255, 0.18);
+	--shadow-light: 0 8px 32px rgba(31, 38, 135, 0.15);
+	--shadow-hover: 0 15px 35px rgba(31, 38, 135, 0.2);
+	--transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+	--transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* GLOBAL RESET */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html {
+	overflow-x: hidden;
+	scroll-behavior: smooth;
+}
+
+body {
+	background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+	overflow-x: hidden;
+	font-family: var(--poppins);
+	min-height: 100vh;
+}
+
+a {
+	text-decoration: none;
+	transition: var(--transition-smooth);
+}
+
+li {
+	list-style: none;
+}
+
+/* Keyframes - Kept only interactive animations */
+@keyframes bounce {
+	0%, 20%, 50%, 80%, 100% {
+		transform: translateY(0);
+	}
+	40% {
+		transform: translateY(-10px);
+	}
+	60% {
+		transform: translateY(-5px);
+	}
+}
+
+@keyframes pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba(30, 42, 71, 0.7);
+	}
+	70% {
+		box-shadow: 0 0 0 10px rgba(30, 42, 71, 0);
+	}
+	100% {
+		box-shadow: 0 0 0 0 rgba(30, 42, 71, 0);
+	}
+}
+
+@keyframes expandLine {
+	to {
+		width: 80px;
+	}
+}
+
+/* CONTENT WRAPPER */
+#content {
+	position: relative;
+	width: calc(100% - 280px);
+	left: 280px;
+	transition: var(--transition-smooth);
+}
+
+#sidebar.hide ~ #content {
+	width: calc(100% - 60px);
+	left: 60px;
+}
+
+/* NAVIGATION */
+#content nav {
+	height: 56px;
+	background: var(--glass-bg);
+	backdrop-filter: blur(20px);
+	border-bottom: 1px solid var(--glass-border);
+	padding: 0 clamp(16px, 4vw, 24px);
+	display: flex;
+	align-items: center;
+	gap: clamp(16px, 4vw, 24px);
+	font-family: var(--lato);
+	position: sticky;
+	top: 0;
+	left: 0;
+	z-index: 1000;
+	box-shadow: var(--shadow-light);
+}
+
+#content nav::before {
+	display: none;
+}
+
+#content nav a {
+	color: var(--dark);
+	transition: var(--transition-smooth);
+}
+
+#content nav .bx.bx-menu {
+	cursor: pointer;
+	color: var(--dark);
+	font-size: 24px;
+	padding: 8px;
+	border-radius: 8px;
+	transition: var(--transition-smooth);
+}
+
+#content nav .bx.bx-menu:hover {
+	background: rgba(30, 42, 71, 0.1);
+	color: var(--blue);
+	transform: scale(1.1);
+}
+
+#content nav .nav-link {
+	font-size: clamp(14px, 2.5vw, 16px);
+	transition: var(--transition-smooth);
+	padding: 8px 12px;
+	border-radius: 8px;
+}
+
+#content nav .nav-link:hover {
+	color: var(--blue);
+	background: rgba(30, 42, 71, 0.1);
+	transform: translateY(-2px);
+}
+
+#content nav form {
+	max-width: 400px;
+	width: 100%;
+	margin-right: auto;
+}
+
+#content nav form .form-input {
+	display: flex;
+	align-items: center;
+	height: 36px;
+	border-radius: 18px;
+	overflow: hidden;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	transition: var(--transition-smooth);
+}
+
+#content nav form .form-input:focus-within {
+	transform: scale(1.02);
+	box-shadow: 0 8px 25px rgba(30, 42, 71, 0.2);
+}
+
+#content nav form .form-input input {
+	flex-grow: 1;
+	padding: 0 16px;
+	height: 100%;
+	border: none;
+	background: var(--light);
+	outline: none;
+	width: 100%;
+	color: var(--dark);
+	font-size: clamp(12px, 2.5vw, 14px);
+	transition: var(--transition-smooth);
+}
+
+#content nav form .form-input input::placeholder {
+	color: var(--dark-grey);
+}
+
+#content nav form .form-input button {
+	width: 36px;
+	height: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: var(--primary-gradient);
+	color: var(--light);
+	font-size: 18px;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	transition: var(--transition-smooth);
+}
+
+#content nav form .form-input button:hover {
+	background: var(--accent-gradient);
+	transform: scale(1.05);
+}
+
+
+#content nav .notification {
+	font-size: 20px;
+	position: relative;
+	cursor: pointer;
+	padding: 8px;
+	border-radius: 50%;
+	transition: var(--transition-smooth);
+}
+
+#content nav .notification:hover {
+	background: rgba(30, 42, 71, 0.1);
+	transform: scale(1.1);
+}
+
+#content nav .notification .num {
+	position: absolute;
+	top: -2px;
+	right: -2px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	border: 2px solid var(--light);
+	background: var(--red);
+	color: var(--light);
+	font-weight: 700;
+	font-size: 12px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	/* Remove bounce animation */
+	animation: none;
+}
+
+#content nav .profile {
+	position: relative;
+	cursor: pointer;
+	transition: var(--transition-smooth);
+}
+
+#content nav .profile:hover {
+	transform: scale(1.05);
+}
+
+#content nav .profile img {
+	width: 36px;
+	height: 36px;
+	object-fit: cover;
+	border-radius: 50%;
+	border: 2px solid var(--glass-border);
+	transition: var(--transition-smooth);
+}
+
+#content nav .profile:hover img {
+	border-color: var(--blue);
+	box-shadow: 0 0 0 4px rgba(30, 42, 71, 0.2);
+}
+
+/* MAIN CONTENT */
+#content main {
+	width: 100%;
+	font-family: var(--poppins);
+	max-height: calc(100vh - 56px);
+	overflow-y: auto;
+}
+
+#content main::-webkit-scrollbar {
+	width: 8px;
+}
+
+#content main::-webkit-scrollbar-track {
+	background: var(--grey);
+	border-radius: 4px;
+}
+
+#content main::-webkit-scrollbar-thumb {
+	background: var(--dark-grey);
+	border-radius: 4px;
+	transition: var(--transition-smooth);
+}
+
+#content main::-webkit-scrollbar-thumb:hover {
+	background: var(--blue);
+}
+
+#content main .head-title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: clamp(12px, 3vw, 16px);
+	flex-wrap: wrap;
+	margin-bottom: 30px;
+}
+
+#content main .head-title .left h1 {
+	font-size: clamp(24px, 6vw, 36px);
+	font-weight: 600;
+	margin-bottom: 10px;
+	color: var(--dark);
+	background: var(--primary-gradient);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	position: relative;
+}
+
+#content main .head-title .left h1::after {
+	content: '';
+	position: absolute;
+	bottom: -5px;
+	left: 0;
+	width: 80px;
+	height: 3px;
+	background: var(--accent-gradient);
+	border-radius: 2px;
+}
+
+#content main .head-title .left .breadcrumb {
+	display: flex;
+	align-items: center;
+	gap: clamp(12px, 3vw, 16px);
+	flex-wrap: wrap;
+}
+
+#content main .head-title .left .breadcrumb li {
+	color: var(--dark);
+	font-size: clamp(12px, 2.5vw, 14px);
+	position: relative;
+	transition: var(--transition-smooth);
+}
+
+#content main .head-title .left .breadcrumb li:not(:last-child)::after {
+	content: '→';
+	margin-left: 12px;
+	color: var(--dark-grey);
+}
+
+#content main .head-title .left .breadcrumb li:hover {
+	transform: translateY(-2px);
+}
+
+#content main .head-title .left .breadcrumb li a {
+	color: var(--dark-grey);
+	pointer-events: none;
+	transition: var(--transition-smooth);
+}
+
+#content main .head-title .left .breadcrumb li a.active {
+	color: var(--blue);
+	pointer-events: unset;
+	font-weight: 600;
+	padding: 4px 8px;
+	border-radius: 6px;
+	background: rgba(30, 42, 71, 0.1);
+}
+
+#content main .head-title .btn-download {
+	height: 36px;
+	padding: 0 clamp(12px, 3vw, 16px);
+	border-radius: 18px;
+	background: var(--primary-gradient);
+	color: var(--light);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	font-weight: 500;
+	font-size: clamp(12px, 2.5vw, 14px);
+	cursor: pointer;
+	transition: var(--transition-smooth);
+	box-shadow: 0 4px 15px rgba(30, 42, 71, 0.3);
+	position: relative;
+	overflow: hidden;
+}
+
+#content main .head-title .btn-download::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+	transition: left 0.6s ease;
+}
+
+#content main .head-title .btn-download:hover {
+	background: var(--accent-gradient);
+	transform: translateY(-3px) scale(1.05);
+	box-shadow: 0 8px 25px rgba(30, 42, 71, 0.4);
+}
+
+#content main .head-title .btn-download:hover::before {
+	left: 100%;
+}
+
+/* BOX INFO CARDS */
+#content main .box-info {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: clamp(16px, 4vw, 24px);
+	margin-top: 36px;
+	margin-bottom: 36px;
+	padding-left: 24px;
+	padding-right: 24px;
+}
+
+#content main .box-info li {
+	padding: clamp(20px, 5vw, 24px);
+	background: var(--glass-bg);
+	backdrop-filter: blur(20px);
+	border: 1px solid var(--glass-border);
+	border-radius: 20px;
+	display: flex;
+	align-items: center;
+	gap: clamp(16px, 4vw, 24px);
+	transition: var(--transition-smooth);
+	cursor: pointer;
+	position: relative;
+	overflow: hidden;
+	box-shadow: var(--shadow-light);
+}
+
+#content main .box-info li::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+	transition: left 0.6s ease;
+}
+
+#content main .box-info li:hover {
+	transform: translateY(-8px) scale(1.02);
+	box-shadow: var(--shadow-hover);
+	background: rgba(255, 255, 255, 0.4);
+}
+
+#content main .box-info li:hover::before {
+	left: 100%;
+}
+
+#content main .box-info li .bx {
+	width: clamp(60px, 15vw, 80px);
+	height: clamp(60px, 15vw, 80px);
+	border-radius: 16px;
+	font-size: clamp(24px, 6vw, 36px);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	transition: var(--transition-smooth);
+	position: relative;
+}
+
+#content main .box-info li:hover .bx {
+	transform: scale(1.1) rotate(5deg);
+}
+
+#content main .box-info li:nth-child(1) .bx {
+	background: linear-gradient(135deg, var(--light-blue), #B3E0FF);
+	color: var(--blue);
+}
+
+#content main .box-info li:nth-child(2) .bx {
+	background: linear-gradient(135deg, var(--light-yellow), #FFE066);
+	color: #B8860B;
+}
+
+#content main .box-info li:nth-child(3) .bx {
+	background: linear-gradient(135deg, var(--light-orange), #FFB366);
+	color: var(--orange);
+}
+
+#content main .box-info li .text h3 {
+	font-size: clamp(18px, 4vw, 24px);
+	font-weight: 600;
+	color: var(--dark);
+	transition: var(--transition-smooth);
+	margin-bottom: 5px;
+}
+
+#content main .box-info li:hover .text h3 {
+	color: var(--blue);
+}
+
+#content main .box-info li .text p {
+	color: var(--dark);
+	font-size: clamp(12px, 2.5vw, 14px);
+	opacity: 0.8;
+	transition: var(--transition-smooth);
+}
+
+#content main .box-info li:hover .text p {
+	opacity: 1;
+	color: var(--dark);
+}
+
+/* ========================================
+   COMPLETE SIDEBAR STYLES WITH DROPDOWN
+   SMOOTH & POLISHED VERSION
+   ======================================== */
+
+/* ===== BASE SIDEBAR ===== */
+#sidebar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 280px;
+	height: 100vh;
+	background: var(--glass-bg);
+	backdrop-filter: blur(20px);
+	border-right: 1px solid var(--glass-border);
+	z-index: 2000;
+	font-family: var(--lato);
+	transition: var(--transition-smooth);
+	overflow-y: auto !important;
+	overflow-x: hidden;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+	box-shadow: var(--shadow-light);
+	display: flex;
+	flex-direction: column;
+}
+
+#sidebar::-webkit-scrollbar {
+	width: 6px;
+}
+
+#sidebar::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+#sidebar::-webkit-scrollbar-thumb {
+	background: rgba(255, 255, 255, 0.3);
+	border-radius: 3px;
+}
+
+#sidebar::-webkit-scrollbar-thumb:hover {
+	background: rgba(255, 255, 255, 0.5);
+}
+
+#sidebar.hide {
+	width: 60px;
+}
+
+#sidebar::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 100%;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+	pointer-events: none;
+}
+
+/* ===== BRAND ===== */
+#sidebar .brand {
+	font-size: 20px;
+	font-weight: 700;
+	height: 56px;
+	display: flex;
+	align-items: center;
+	color: var(--blue);
+	position: sticky;
+	top: 0;
+	left: 0;
+	background: var(--glass-bg);
+	backdrop-filter: blur(20px);
+	z-index: 500;
+	padding-bottom: 20px;
+	box-sizing: content-box;
+	border-bottom: 1px solid var(--glass-border);
+}
+
+#sidebar .brand .bx {
+	min-width: 60px;
+	display: flex;
+	justify-content: center;
+	transition: var(--transition-smooth);
+}
+
+#sidebar .brand:hover .bx {
+	transform: rotate(360deg) scale(1.1);
+	color: var(--orange);
+}
+
+/* ===== SIDE MENU BASE ===== */
+#sidebar .side-menu {
+	width: 100%;
+	margin-top: 48px;
+	padding: 0 10px 20px 10px;
+}
+
+#sidebar .side-menu li {
+	height: 48px;
+	background: transparent;
+	margin: 6px 0;
+	border-radius: 16px;
+	padding: 4px;
+	transition: var(--transition-smooth);
+	position: relative;
+}
+
+#sidebar .side-menu li.active {
+	background: var(--primary-gradient);
+	position: relative;
+	transform: scale(1.02);
+	box-shadow: var(--shadow-hover);
+	animation: pulse 2s infinite;
+}
+
+#sidebar .side-menu li.active::before,
+#sidebar .side-menu li.active::after {
+	display: none;
+}
+
+/* ===== REGULAR MENU LINKS ===== */
+#sidebar .side-menu li a {
+	width: 100%;
+	height: 100%;
+	background: transparent;
+	display: flex;
+	align-items: center;
+	border-radius: 12px;
+	font-size: 14px;
+	color: var(--dark);
+	white-space: nowrap;
+	overflow-x: hidden;
+	transition: var(--transition-smooth);
+	position: relative;
+	padding: 0 16px;
+	text-decoration: none;
+}
+
+#sidebar .side-menu li a::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+	transition: left 0.6s ease;
+}
+
+#sidebar .side-menu li:hover a::before {
+	left: 100%;
+}
+
+#sidebar .side-menu.top li.active a {
+	color: var(--light);
+	font-weight: 600;
+}
+
+#sidebar.hide .side-menu li a {
+	width: calc(48px - (4px * 2));
+	transition: width .3s ease;
+	justify-content: center;
+	padding: 0;
+}
+
+#sidebar .side-menu li a.logout {
+	color: var(--red);
+}
+
+#sidebar .side-menu li a.logout:hover {
+	background: rgba(219, 80, 74, 0.1);
+	color: var(--red);
+	transform: translateX(5px);
+}
+
+#sidebar .side-menu.top li a:hover {
+	color: var(--blue);
+	background: rgba(30, 42, 71, 0.1);
+	transform: translateX(5px);
+}
+
+#sidebar .side-menu li a .bx {
+	min-width: calc(60px - ((4px + 6px) * 2));
+	display: flex;
+	justify-content: center;
+	transition: var(--transition-smooth);
+}
+
+#sidebar .side-menu li:hover a .bx {
+	transform: scale(1.2);
+}
+
+/* ========================================
+   DROPDOWN STYLES - SMOOTH & CLEAN
+   ======================================== */
+
+/* Dropdown container */
+#sidebar .side-menu li.dropdown {
+	height: 48px !important;
+	background: transparent !important;
+	border-radius: 16px !important;
+	transition: var(--transition-smooth) !important;
+}
+
+/* When dropdown is open, allow height to expand */
+#sidebar .side-menu li.dropdown.active,
+#sidebar .side-menu li.dropdown.show {
+	height: auto !important;
+}
+
+/* Dropdown toggle */
+#sidebar .side-menu li.dropdown .dropdown-toggle {
+	height: 48px !important;
+	width: 100% !important;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 12px !important;
+	padding: 0 16px !important;
+	margin: 0 !important;
+	display: flex !important;
+	align-items: center !important;
+	color: var(--dark) !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	cursor: pointer !important;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+	position: relative !important;
+	text-decoration: none !important;
+	box-sizing: border-box !important;
+}
+
+/* Shine effect */
+#sidebar .side-menu li.dropdown .dropdown-toggle::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+	transition: left 0.6s ease;
+	pointer-events: none;
+	border-radius: 12px;
+}
+
+#sidebar .side-menu li.dropdown .dropdown-toggle:hover::before {
+	left: 100%;
+}
+
+/* Toggle hover */
+#sidebar .side-menu li.dropdown .dropdown-toggle:hover {
+	background: rgba(30, 42, 71, 0.1) !important;
+	color: var(--blue) !important;
+	transform: translateX(5px) !important;
+}
+
+/* Toggle active/open state */
+#sidebar .side-menu li.dropdown.active .dropdown-toggle,
+#sidebar .side-menu li.dropdown.show .dropdown-toggle {
+	background: rgba(33, 150, 243, 0.12) !important;
+	color: var(--blue) !important;
+}
+
+/* Toggle icon */
+#sidebar .side-menu li.dropdown .dropdown-toggle .bx:first-child,
+#sidebar .side-menu li.dropdown .dropdown-toggle i:first-child {
+	min-width: calc(60px - ((4px + 6px) * 2));
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	transition: transform 0.3s ease;
+}
+
+#sidebar .side-menu li.dropdown .dropdown-toggle:hover .bx:first-child,
+#sidebar .side-menu li.dropdown .dropdown-toggle:hover i:first-child {
+	transform: scale(1.15);
+}
+
+/* Toggle text */
+#sidebar .side-menu li.dropdown .dropdown-toggle .text {
+	flex: 1;
+	text-align: left;
+	font-weight: 400;
+}
+
+/* Chevron icon */
+#sidebar .side-menu li.dropdown .dropdown-toggle .bx:last-child,
+#sidebar .side-menu li.dropdown .dropdown-toggle i:last-child,
+#sidebar .side-menu li.dropdown .dropdown-toggle .dropdown-icon {
+	font-size: 16px;
+	margin-left: auto;
+	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Rotate chevron */
+#sidebar .side-menu li.dropdown.active .dropdown-toggle .bx:last-child,
+#sidebar .side-menu li.dropdown.show .dropdown-toggle .bx:last-child,
+#sidebar .side-menu li.dropdown.active .dropdown-toggle i:last-child,
+#sidebar .side-menu li.dropdown.show .dropdown-toggle i:last-child,
+#sidebar .side-menu li.dropdown.active .dropdown-toggle .dropdown-icon,
+#sidebar .side-menu li.dropdown.show .dropdown-toggle .dropdown-icon {
+	transform: rotate(180deg);
+}
+
+/* ========================================
+   DROPDOWN WITH ICON-ONLY COLLAPSED VIEW
+   Perfect for mobile/collapsed sidebar
+   ======================================== */
+
+/* ===== BASE DROPDOWN CONTAINER ===== */
+#sidebar .side-menu li.dropdown {
+	background: transparent !important;
+	border-radius: 16px !important;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* ===== DROPDOWN TOGGLE ===== */
+#sidebar .side-menu li.dropdown .dropdown-toggle {
+	height: 48px !important;
+	width: 100% !important;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 12px !important;
+	padding: 0 16px !important;
+	margin: 0 !important;
+	display: flex !important;
+	align-items: center !important;
+	color: var(--dark) !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	cursor: pointer !important;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+	position: relative !important;
+	text-decoration: none !important;
+}
+
+#sidebar .side-menu li.dropdown .dropdown-toggle:hover {
+	background: rgba(30, 42, 71, 0.1) !important;
+	color: var(--blue) !important;
+	transform: translateX(5px) !important;
+}
+
+#sidebar .side-menu li.dropdown.active .dropdown-toggle,
+#sidebar .side-menu li.dropdown.show .dropdown-toggle {
+	background: rgba(33, 150, 243, 0.12) !important;
+	color: var(--blue) !important;
+}
+
+/* Toggle Icons */
+#sidebar .side-menu li.dropdown .dropdown-toggle .bx:first-child,
+#sidebar .side-menu li.dropdown .dropdown-toggle i:first-child {
+	min-width: calc(60px - ((4px + 6px) * 2));
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	transition: transform 0.3s ease;
+	flex-shrink: 0;
+}
+
+#sidebar .side-menu li.dropdown .dropdown-toggle .text {
+	flex: 1;
+	text-align: left;
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Chevron rotation */
+#sidebar .side-menu li.dropdown .dropdown-toggle .bx-chevron-down,
+#sidebar .side-menu li.dropdown .dropdown-toggle .dropdown-icon {
+	font-size: 18px;
+	margin-left: auto;
+	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	flex-shrink: 0;
+}
+
+#sidebar .side-menu li.dropdown.active .dropdown-toggle .bx-chevron-down,
+#sidebar .side-menu li.dropdown.show .dropdown-toggle .bx-chevron-down,
+#sidebar .side-menu li.dropdown.active .dropdown-toggle .dropdown-icon,
+#sidebar .side-menu li.dropdown.show .dropdown-toggle .dropdown-icon {
+	transform: rotate(180deg);
+}
+
+/* ===== DROPDOWN MENU ===== */
+#sidebar .side-menu li.dropdown .dropdown-menu {
+	width: calc(100% - 8px);
+	margin-left: 4px;
+	margin-right: 4px;
+	background: linear-gradient(135deg, rgba(33, 150, 243, 0.06) 0%, rgba(30, 42, 71, 0.1) 100%);
+	backdrop-filter: blur(10px);
+	border: none;
+	border-left: 3px solid var(--blue);
+	border-radius: 0 12px 12px 0;
+	margin-top: 6px;
+	margin-bottom: 4px;
+	padding: 0;
+	list-style: none;
+	
+	opacity: 0;
+	visibility: hidden;
+	max-height: 0;
+	overflow: hidden;
+	transform: scaleY(0);
+	transform-origin: top;
+	transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+	
+	position: static !important;
+	display: block !important;
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Show dropdown */
+#sidebar .side-menu li.dropdown.active .dropdown-menu,
+#sidebar .side-menu li.dropdown.show .dropdown-menu {
+	opacity: 1;
+	visibility: visible;
+	max-height: 1000px;
+	overflow: visible;
+	transform: scaleY(1);
+	padding: 8px 4px;
+}
+
+/* ===== DROPDOWN ITEMS ===== */
+#sidebar .side-menu li.dropdown .dropdown-menu li {
+	height: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+	border-radius: 0 !important;
+	list-style: none !important;
+}
+
+/* ===== DROPDOWN LINKS - NORMAL VIEW ===== */
+#sidebar .side-menu li.dropdown .dropdown-menu li a,
+#sidebar .side-menu li.dropdown .dropdown-menu a {
+	display: flex !important;
+	align-items: center !important;
+	padding: 12px 12px 12px 36px !important;
+	margin: 3px 0 !important;
+	border-radius: 10px !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	color: var(--dark) !important;
+	text-decoration: none !important;
+	transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+	background: transparent !important;
+	border: none !important;
+	position: relative !important;
+	cursor: pointer !important;
+	gap: 10px !important;
+	min-height: 44px !important;
+	width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+#sidebar .side-menu li.dropdown .dropdown-menu a:hover {
+	background: rgba(33, 150, 243, 0.12) !important;
+	color: var(--blue) !important;
+	transform: translateX(5px) !important;
+	box-shadow: 0 2px 8px rgba(33, 150, 243, 0.15) !important;
+}
+
+#sidebar .side-menu li.dropdown .dropdown-menu li.active a,
+#sidebar .side-menu li.dropdown .dropdown-menu a.active {
+	background: rgba(33, 150, 243, 0.18) !important;
+	color: var(--blue) !important;
+	font-weight: 600 !important;
+	box-shadow: 0 2px 10px rgba(33, 150, 243, 0.25) !important;
+}
+
+/* Link icons */
+#sidebar .side-menu li.dropdown .dropdown-menu a .bx,
+#sidebar .side-menu li.dropdown .dropdown-menu a i {
+	min-width: 22px !important;
+	width: 22px !important;
+	height: 22px !important;
+	font-size: 18px !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex-shrink: 0 !important;
+	opacity: 0.85 !important;
+	transition: all 0.25s ease !important;
+}
+
+#sidebar .side-menu li.dropdown .dropdown-menu a:hover .bx,
+#sidebar .side-menu li.dropdown .dropdown-menu a:hover i {
+	opacity: 1 !important;
+	transform: scale(1.15) !important;
+}
+
+/* Link text */
+#sidebar .side-menu li.dropdown .dropdown-menu a .text {
+	flex: 1 !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+	line-height: 1.4 !important;
+	display: block !important;
+}
+
+/* ========================================
+   COLLAPSED SIDEBAR - ICON ONLY VIEW
+   THIS IS THE KEY PART!
+   ======================================== */
+
+/* Hide dropdown menu completely when sidebar is collapsed */
+#sidebar.hide .side-menu li.dropdown .dropdown-menu {
+	display: none !important;
+	visibility: hidden !important;
+	opacity: 0 !important;
+}
+
+/* Style the collapsed toggle to show only icon */
+#sidebar.hide .side-menu li.dropdown .dropdown-toggle {
+	width: calc(48px - (4px * 2)) !important;
+	justify-content: center !important;
+	padding: 0 !important;
+}
+
+/* Hide text and chevron when collapsed */
+#sidebar.hide .side-menu li.dropdown .dropdown-toggle .text,
+#sidebar.hide .side-menu li.dropdown .dropdown-toggle .bx-chevron-down,
+#sidebar.hide .side-menu li.dropdown .dropdown-toggle .dropdown-icon,
+#sidebar.hide .side-menu li.dropdown .dropdown-toggle i:last-child {
+	display: none !important;
+	opacity: 0 !important;
+	width: 0 !important;
+}
+
+/* Center the folder icon when collapsed */
+#sidebar.hide .side-menu li.dropdown .dropdown-toggle .bx:first-child,
+#sidebar.hide .side-menu li.dropdown .dropdown-toggle i:first-child {
+	min-width: auto !important;
+	margin: 0 auto !important;
+}
+
+/* ========================================
+   ALTERNATIVE: SHOW DROPDOWN ON HOVER (COLLAPSED)
+   Optional - uncomment if you want hover behavior
+   ======================================== */
+/*
+#sidebar.hide .side-menu li.dropdown:hover .dropdown-menu {
+	display: block !important;
+	position: absolute !important;
+	left: 60px;
+	top: 0;
+	width: 200px;
+	background: var(--light);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+	z-index: 9999;
+	border-left: 3px solid var(--blue);
+	border-radius: 12px;
+	visibility: visible !important;
+	opacity: 1 !important;
+	max-height: none !important;
+	overflow: visible !important;
+	transform: none !important;
+	padding: 8px !important;
+}
+
+#sidebar.hide .side-menu li.dropdown:hover .dropdown-menu a {
+	padding: 12px 16px !important;
+}
+
+#sidebar.hide .side-menu li.dropdown:hover .dropdown-menu a .text {
+	display: block !important;
+	opacity: 1 !important;
+	width: auto !important;
+}
+*/
+
+/* ========================================
+   MOBILE RESPONSIVE - ICON ONLY ON SMALL SCREENS
+   ======================================== */
+
+/* Tablet view - keep normal behavior */
+@media screen and (max-width: 1024px) and (min-width: 769px) {
+	#sidebar .side-menu li.dropdown .dropdown-menu a {
+		padding: 11px 10px 11px 32px !important;
+		font-size: 13px !important;
+	}
+}
+
+/* Mobile view (768px and below) - sidebar becomes collapsed by default */
+@media screen and (max-width: 768px) {
+	/* On mobile, sidebar is usually off-canvas or collapsed */
+	/* When sidebar is visible but narrow */
+	#sidebar.mobile-narrow .side-menu li.dropdown .dropdown-menu {
+		display: none !important;
+	}
+	
+	#sidebar.mobile-narrow .side-menu li.dropdown .dropdown-toggle {
+		justify-content: center !important;
+		padding: 0 8px !important;
+	}
+	
+	#sidebar.mobile-narrow .side-menu li.dropdown .dropdown-toggle .text,
+	#sidebar.mobile-narrow .side-menu li.dropdown .dropdown-toggle .bx-chevron-down,
+	#sidebar.mobile-narrow .side-menu li.dropdown .dropdown-toggle .dropdown-icon {
+		display: none !important;
+	}
+	
+	/* When sidebar is fully expanded on mobile */
+	#sidebar:not(.mobile-narrow):not(.hide) .side-menu li.dropdown .dropdown-menu a {
+		padding: 6px 9px !important;
+		font-size: 14px !important;
+		min-height: 50px !important;
+	}
+}
+
+/* Very small mobile */
+@media screen and (max-width: 480px) {
+	#sidebar:not(.hide) .side-menu li.dropdown .dropdown-menu a {
+		padding: 13px 10px 13px 24px !important;
+		font-size: 13px !important;
+	}
+}
+
+/* ========================================
+   TOUCH OPTIMIZATION
+   ======================================== */
+@media (hover: none) and (pointer: coarse) {
+	#sidebar:not(.hide) .side-menu li.dropdown .dropdown-toggle {
+		min-height: 56px !important;
+	}
+	
+	#sidebar:not(.hide) .side-menu li.dropdown .dropdown-menu a {
+		min-height: 52px !important;
+		padding: 16px 12px 16px 32px !important;
+	}
+	
+	#sidebar .side-menu li.dropdown .dropdown-toggle:active {
+		background: rgba(30, 42, 71, 0.15) !important;
+		-webkit-tap-highlight-color: transparent;
+	}
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+#sidebar .side-menu li.dropdown .dropdown-toggle:focus-visible,
+#sidebar .side-menu li.dropdown .dropdown-menu a:focus-visible {
+	outline: 2px solid var(--blue);
+	outline-offset: 2px;
+	border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#sidebar .side-menu li.dropdown .dropdown-menu,
+	#sidebar .side-menu li.dropdown .dropdown-toggle * {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+
+/* ========================================
+   NOTIFICATION BADGE
+   ======================================== */
+#sidebar .side-menu li.dropdown .notif {
+	position: absolute;
+	top: 10px;
+	right: 14px;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	border-radius: 10px;
+	background: var(--red);
+	color: var(--light);
+	font-size: 10px;
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 2px 6px rgba(219, 80, 74, 0.4);
+	z-index: 10;
+}
+
+/* Hide notification badge text when collapsed, show only dot */
+#sidebar.hide .side-menu li.dropdown .notif {
+	right: 8px;
+	top: 8px;
+	min-width: 8px;
+	height: 8px;
+	padding: 0;
+	font-size: 0;
+}
